@@ -1,0 +1,3661 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOP 4 Sugerencias de Carga en Andén — AMSA</title>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-surface: #0f172a;
+      --bg-card: #131c31;
+      --bg-card-hover: #18233d;
+      --bg-inset: #090f1d;
+      --border: #22304a;
+      --border-strong: #334669;
+      --text-main: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.4);
+      --cyan: #06b6d4;
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --sky-border: rgba(56, 189, 248, 0.4);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(245, 158, 11, 0.42);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.15);
+      --rose-border: rgba(244, 63, 94, 0.42);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.15);
+      --purple-border: rgba(168, 85, 247, 0.42);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        padding: 20px 24px;
+        gap: 20px;
+      }
+    }
+
+    /* Header & Dropzones */
+    .top-bar {
+      background: linear-gradient(135deg, #0f172a 0%, #131e36 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    .top-bar-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #041311;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dropzones-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .dropzones-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .dropzone {
+      background: var(--bg-inset);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .dropzone:hover, .dropzone.drag-over {
+      border-color: var(--sky);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .dropzone.dz-inst:hover, .dropzone.dz-inst.drag-over {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .dz-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .dz-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .dz-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      user-select: none;
+      white-space: nowrap;
+      min-height: 38px;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      border-color: #34d399;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 2px 10px rgba(6, 182, 212, 0.25);
+    }
+    .btn-cyan:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--sky);
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+    .btn-danger:hover {
+      background: rgba(244, 63, 94, 0.25);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 11.5px;
+      min-height: 30px;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    /* Active Files Status Strip */
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+    }
+
+    .pill strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .pill-amsa {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      display: inline-block;
+    }
+
+    /* Toast Notification Banner */
+    .toast-area {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 380px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: #131c31;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--emerald);
+      border-radius: 10px;
+      padding: 11px 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      animation: slideIn 0.2s ease;
+    }
+    .toast.warn { border-left-color: var(--amber); }
+    .toast.err { border-left-color: var(--rose); }
+    .toast-title { font-weight: 800; font-size: 12.5px; color: #fff; margin-bottom: 2px; }
+    .toast-msg { font-size: 11.5px; color: var(--text-secondary); }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Processing Overlay */
+    .loader-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--sky-bg);
+      border: 1px solid var(--sky-border);
+      color: #bae6fd;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .loader-bar.active {
+      display: flex;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent, var(--cyan));
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-foot {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Section Containers */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Top 4 Suggestions Grid */
+    .top4-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 700px) {
+      .top4-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1200px) {
+      .top4-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .sug-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .sug-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--sky);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .sug-card.ready {
+      border-color: var(--emerald-border);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.09) 0%, var(--bg-card) 45%);
+    }
+
+    .sug-card.closing {
+      border-color: var(--amber-border);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--bg-card) 45%);
+    }
+
+    .sug-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .badge-rank {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .badge-rank-1 {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+    }
+
+    .badge-shared {
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border: 1px solid var(--amber-border);
+    }
+
+    .badge-pv {
+      background: var(--purple-bg);
+      color: #e9d5ff;
+      border: 1px solid var(--purple-border);
+    }
+
+    .badge-sf {
+      background: rgba(217, 70, 239, 0.16);
+      color: #f5d0fe;
+      border: 1px solid rgba(217, 70, 239, 0.4);
+    }
+
+    .badge-dispatched {
+      background: rgba(20, 184, 166, 0.18);
+      color: #5eead4;
+      border: 1px solid rgba(20, 184, 166, 0.48);
+    }
+
+    .chk-dispatch {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .dispatch-check-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .dispatch-check-wrap:hover {
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .dispatch-check-wrap.checked {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--emerald-border);
+      color: #6ee7b7;
+    }
+
+    tr.row-dispatched {
+      opacity: 0.58;
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .acc-card.dispatched {
+      opacity: 0.68;
+      border-color: rgba(20, 184, 166, 0.35);
+    }
+
+    .sug-pct {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sug-truck-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sug-truck-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .sug-carrier {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .sug-meta-line {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .prog-fill-pcd {
+      height: 100%;
+      background: var(--emerald);
+    }
+
+    .prog-fill-pcr {
+      height: 100%;
+      background: var(--sky);
+    }
+
+    .status-banner {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .st-ready {
+      background: var(--emerald-bg);
+      color: #6ee7b7;
+      border-color: var(--emerald-border);
+    }
+    .st-closing {
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border-color: var(--amber-border);
+    }
+    .st-progress {
+      background: var(--sky-bg);
+      color: #7dd3fc;
+      border-color: var(--sky-border);
+    }
+    .st-pending {
+      background: var(--rose-bg);
+      color: #fda4af;
+      border-color: var(--rose-border);
+    }
+    .st-dispatched {
+      background: rgba(20, 184, 166, 0.14);
+      color: #5eead4;
+      border-color: rgba(20, 184, 166, 0.4);
+    }
+
+    .pending-list-mini {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .mini-lbl {
+      font-size: 10px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .mini-val {
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .c-emerald { color: #34d399; }
+    .c-sky { color: #38bdf8; }
+    .c-rose { color: #fb7185; }
+    .c-amber { color: #fbbf24; }
+
+    /* Horizontal Stacked Bar Chart */
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    .chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: 155px 1fr 125px;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .chart-row:hover {
+      background: rgba(30, 41, 59, 0.65);
+    }
+
+    @media (max-width: 640px) {
+      .chart-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .chart-truck-lbl {
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 22px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #041311;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: width 0.3s ease;
+    }
+
+    .bar-pcd { background: linear-gradient(90deg, #059669, #10b981); color: #ffffff; }
+    .bar-pcr { background: linear-gradient(90deg, #0284c7, #38bdf8); color: #041311; }
+    .bar-miss { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+
+    .chart-nums {
+      text-align: right;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+
+    @media (max-width: 640px) {
+      .chart-nums { text-align: left; }
+    }
+
+    /* Navigation Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: #ffffff;
+      border-color: var(--border-strong);
+    }
+
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--sky);
+      color: #ffffff;
+    }
+
+    .tab-count {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 11px;
+      color: var(--sky);
+    }
+
+    /* Filters Bar */
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-ctrl, .select-ctrl {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      padding: 8px 12px;
+      font-size: 12.5px;
+      outline: none;
+      min-height: 36px;
+    }
+
+    .input-ctrl {
+      min-width: 240px;
+      flex: 1 1 240px;
+    }
+
+    .input-ctrl:focus, .select-ctrl:focus {
+      border-color: var(--sky);
+    }
+
+    /* Summary Table & Detail Cards */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-inset);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(34, 48, 74, 0.65);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(24, 35, 61, 0.7);
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accordion Truck Cards */
+    .truck-accordions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .acc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .acc-card.highlighted {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 1px var(--sky);
+    }
+
+    .acc-header {
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.55);
+      user-select: none;
+    }
+
+    .acc-header:hover {
+      background: rgba(24, 35, 61, 0.9);
+    }
+
+    .acc-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .acc-chevron {
+      font-size: 12px;
+      color: var(--text-secondary);
+      width: 18px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .acc-card.open .acc-chevron {
+      transform: rotate(90deg);
+    }
+
+    .acc-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .acc-card.open .acc-body {
+      display: flex;
+    }
+
+    .obs-strip {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .shared-note-box {
+      margin-top: 4px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #fde68a;
+      font-size: 11px;
+    }
+
+    /* Empty State */
+    .empty-box {
+      padding: 40px 20px;
+      text-align: center;
+      background: var(--bg-inset);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .empty-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      max-width: 540px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 9000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 540px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .prio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prio-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .prio-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+  
+    /* ===== Vista solo TOP 4 ===== */
+    .actions-group, .dropzones-row, .loader-bar, #empty-state-view .btn { display: none !important; }
+    #kpi-grid, #dashboard-content > section.panel:not(:nth-of-type(2)) { display: none !important; }
+    .sug-card { cursor: default; }
+    .sug-card:hover { transform: none; }
+    .top-bar { padding: 12px 16px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra Superior -->
+    <header class="top-bar">
+      <div class="top-bar-main">
+        <div class="brand-group">
+          <div class="brand-icon">AM</div>
+          <div>
+            <h1 class="brand-title">Control de Despacho Fresco AMSA — Instructivo vs. Empacado <span class="badge badge-rank-1" style="vertical-align: middle; margin-left: 6px;">v1.2</span></h1>
+            <p class="brand-subtitle">Versión 1.2 · Cruce exacto por PO / PV sin doble conteo · Solo Stock AMSA · Control de Camiones Despachados</p>
+          </div>
+        </div>
+
+        <div class="actions-group">
+          <input type="file" id="input-inst" class="hidden-input" accept=".xlsx,.xlsm,.xls" multiple />
+          <input type="file" id="input-stock" class="hidden-input" accept=".xlsx,.xlsm,.xls" multiple />
+
+          <button type="button" class="btn btn-secondary" id="btn-open-prio">
+            <span>⇅ Prioridad PO</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-export">
+            <span>⬇ Exportar .xlsx</span>
+          </button>
+          <button type="button" class="btn btn-danger" id="btn-open-clear">
+            <span>🗑 Limpiar Todo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Zonas Arrastrables (Drag & Drop + Selector Recurrente N veces) -->
+      <div class="dropzones-row">
+        <div class="dropzone dz-inst" id="dz-inst" role="button" tabindex="0">
+          <div class="dz-info">
+            <span class="dz-title">📄 Cargar Instructivo de Despacho (.xlsm / .xlsx)</span>
+            <span class="dz-sub" id="dz-inst-label">Arrastra aquí o haz clic para actualizar (soporta N cargas)</span>
+          </div>
+          <span class="btn btn-primary btn-sm">Subir Instructivo</span>
+        </div>
+
+        <div class="dropzone dz-stock" id="dz-stock" role="button" tabindex="0">
+          <div class="dz-info">
+            <span class="dz-title">📦 Cargar Stock Online FCO (.xlsx / .xls)</span>
+            <span class="dz-sub" id="dz-stock-label">Arrastra aquí o haz clic para actualizar corte AMSA</span>
+          </div>
+          <span class="btn btn-cyan btn-sm">Subir Stock Online</span>
+        </div>
+      </div>
+
+      <!-- Barra de Estado Viva de Archivos Activos -->
+      <div class="status-strip">
+        <div class="status-pills" id="active-files-bar"></div>
+        <div class="pill" id="last-updated-pill">
+          <span>Actualizado: <strong id="last-updated-text">—</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Indicador de Procesamiento ZIP/XML -->
+    <div class="loader-bar" id="loader-bar">
+      <span>⏳ Procesando archivo Excel mediante motor streaming ZIP + XML...</span>
+      <span id="loader-detail" class="mono"></span>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main id="dashboard-content" style="display: flex; flex-direction: column; gap: 18px;">
+      <!-- 4 Tarjetas KPI Globales -->
+      <section class="kpi-grid" id="kpi-grid"></section>
+
+      <!-- TOP 4 Sugerencias de Carga en Andén -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">🚛 TOP 4 Sugerencias de Carga en Andén</h2>
+            <p class="panel-sub">Priorizado por cierre efectivo (100% listo primero), mayor % de avance y disponibilidad en PCD AMSA. Excluye camiones ya marcados como despachados.</p>
+          </div>
+          <span class="pill pill-amsa">Asignación sin doble conteo · PCD → PCR</span>
+        </div>
+        <div class="top4-grid" id="top4-grid"></div>
+      </section>
+
+      <!-- Gráfico Horizontal de Barras Apiladas -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">📊 Avance Físico por Camión (PCD vs. PCR vs. Faltante)</h2>
+            <p class="panel-sub">Haz clic en cualquier camión para abrir y resaltar su detalle de líneas instruidas.</p>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch bar-pcd"></span>Listo PCD</span>
+            <span class="legend-item"><span class="legend-swatch bar-pcr"></span>En PCR / A09</span>
+            <span class="legend-item"><span class="legend-swatch bar-miss"></span>Faltante por empacar</span>
+          </div>
+        </div>
+        <div class="chart-list" id="stacked-chart"></div>
+      </section>
+
+      <!-- Panel de Pestañas y Detalle Operativo -->
+      <section class="panel">
+        <div class="tabs-bar">
+          <div class="tabs-nav" id="tabs-nav">
+            <button type="button" class="tab-btn active" data-tab="trucks">
+              <span>Resumen y Detalle por Camión</span>
+              <span class="tab-count" id="cnt-tab-trucks">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="pos">
+              <span>Vista Consolidada por PO</span>
+              <span class="tab-count" id="cnt-tab-pos">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="audit">
+              <span>Auditoría Stock AMSA sin Match</span>
+              <span class="tab-count" id="cnt-tab-audit">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="log">
+              <span>Bitácora de Cargas</span>
+              <span class="tab-count" id="cnt-tab-log">0</span>
+            </button>
+          </div>
+
+          <div class="filters-bar" id="filters-bar">
+            <input type="text" id="search-input" class="input-ctrl" placeholder="Buscar por Camión, PO, PV, Cliente o Calibre..." />
+            <select id="status-filter" class="select-ctrl">
+              <option value="all">Todos los camiones / líneas</option>
+              <option value="active_only">Solo activos (ocultar despachados)</option>
+              <option value="ready_closing">Listos (100%) y En Cierre (≥90%)</option>
+              <option value="missing">Solo con cajas faltantes</option>
+              <option value="dispatched">Solo despachados</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-expand-all">Expandir / Contraer</button>
+          </div>
+        </div>
+
+        <!-- Vista 1: Resumen y Detalle por Camión -->
+        <div id="view-trucks" style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="table-wrap" id="trucks-summary-table"></div>
+          <div class="truck-accordions" id="trucks-accordions"></div>
+        </div>
+
+        <!-- Vista 2: Vista Consolidada por PO -->
+        <div id="view-pos" style="display: none;">
+          <div class="table-wrap" id="po-consolidated-table"></div>
+        </div>
+
+        <!-- Vista 3: Auditoría Stock AMSA sin Match -->
+        <div id="view-audit" style="display: none;">
+          <div class="table-wrap" id="audit-stock-table"></div>
+        </div>
+
+        <!-- Vista 4: Bitácora de Cargas -->
+        <div id="view-log" style="display: none;">
+          <div class="table-wrap" id="upload-log-table"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Estado Vacío tras Limpiar Todo -->
+    <section id="empty-state-view" style="display: none;">
+      <div class="empty-box">
+        <div style="font-size: 36px;">📭</div>
+        <h2 class="empty-title">Sin datos cargados en el tablero</h2>
+        <p class="empty-desc">
+          Sube o arrastra un archivo de <strong>Instructivo de Despacho (.xlsm / .xlsx)</strong> y un corte de <strong>Stock Online FCO (.xlsx)</strong> para ejecutar el cruce automático Solo Stock AMSA, o restaura los datos base del 11-12-2026.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px;">
+          <button type="button" class="btn btn-primary" id="btn-empty-inst">📄 Subir Instructivo</button>
+          <button type="button" class="btn btn-cyan" id="btn-empty-stock">📦 Subir Stock Online</button>
+          <button type="button" class="btn btn-secondary" id="btn-restore-sample">↺ Restaurar datos base 11-12-2026</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal: Prioridad PO Compartidas -->
+  <div class="modal-backdrop" id="modal-prio">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title">⇅ Orden de Prioridad de Asignación por Camión</h3>
+          <p class="panel-sub">Define qué camión recibe primero el stock AMSA cuando una misma PO está compartida entre dos o más camiones.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-prio">✕</button>
+      </div>
+      <div class="prio-list" id="prio-list"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" id="btn-reset-prio">Orden Correlativo</button>
+        <button type="button" class="btn btn-primary" data-close-modal="modal-prio">Aplicar y Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmación Limpiar Todo -->
+  <div class="modal-backdrop" id="modal-clear">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">🗑 Confirmar Limpieza Completa</h3>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-clear">✕</button>
+      </div>
+      <p style="color: var(--text-secondary); font-size: 13px;">
+        Se eliminarán todos los camiones, líneas instruidas, inventario AMSA cargado, prioridades manuales y bitácora almacenada en esta sesión. Podrás volver a subir archivos o restaurar el corte base del 11-12-2026 en cualquier momento.
+      </p>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-clear">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-clear">Sí, Limpiar Todo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de Notificaciones Toast -->
+  <div class="toast-area" id="toast-area"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. DATOS PRECARGADOS EXACTOS DEL CORTE 11-12-2026 (VERSIÓN 1.1)
+      // =========================================================================
+      const SAMPLE_META = {
+        instFile: "Instrucción de despacho fresco 11-12-2026 AMSA.xlsx",
+        instTime: "12:20:00",
+        stockFile: "Stock Online FCO 11-12-2026 1220.xlsx",
+        stockTime: "12:20:00",
+        amsaBoxes: 5889,
+        excludedSfBoxes: 600
+      };
+
+      const SAMPLE_TRUCKS = [
+        {"id":"Camión N°1","tr":"BERGER","ch":"HECTOR LEIVA","rm":"VWFT69//PXJD35","hp":"0000","hd":"","ob":"PV30067761 CARGA BONDED LLEVA ETIQUETA ESPECIAL - CARGA PALETIZADA"},
+        {"id":"Camión N°2","tr":"BERGER","ch":"LUIS ASTUDILLO","rm":"TRGT32//HGKS18","hp":"0000","hd":"","ob":"CARGA LIBRE"},
+        {"id":"Camión N°3","tr":"BERGER","ch":"SERGIO URIBE","rm":"RLHZ31//KYLW55","hp":"0000","hd":"","ob":"PV30067758 CARGA BONDED LLEVA ETIQUETA ESPECIAL - CARGA LIBRE"},
+        {"id":"Camión N°4","tr":"BERGER","ch":"HECTOR FONTEALBA","rm":"PJRX50//KYRC20","hp":"0000","hd":"","ob":"PV30067758 CARGA BONDED LLEVA ETIQUETA ESPECIAL - CARGA LIBRE"},
+        {"id":"Camión N°5","tr":"","ch":"","rm":"","hp":"0000","hd":"","ob":"CARGA LIBRE-SEAFLAVOR"},
+        {"id":"Camión N°6","tr":"","ch":"","rm":"","hp":"0000","hd":"","ob":"CARGA PALETIZADA"},
+        {"id":"Camión N°7","tr":"","ch":"","rm":"","hp":"0000","hd":"","ob":"CARGA PALETIZADA"},
+        {"id":"Camión N°8","tr":"","ch":"","rm":"","hp":"0000","hd":"","ob":"CARGA PALETIZADA"},
+        {"id":"Camión N°9","tr":"","ch":"","rm":"","hp":"0000","hd":"","ob":"CARGA PALETIZADA"}
+      ];
+
+      const SAMPLE_ITEMS = [
+        {"t":"Camión N°1","pv":"30067761","d":"MIA","po":"4200064848","tr":"TRIM D","ca":"2-3LB","cj":"35","q":420,"cl":"EXPORT PACKERS SEAFOOD LIMITED (FR)"},
+        {"t":"Camión N°1","pv":"30067761","d":"MIA","po":"4200064848","tr":"TRIM D","ca":"3-4LB","cj":"35","q":420,"cl":"EXPORT PACKERS SEAFOOD LIMITED (FR)"},
+        {"t":"Camión N°2","pv":"30067719","d":"SFO","po":"4200064801","tr":"S / SPECIF.","ca":"14-16LB","cj":"55","q":48,"cl":"OCOMAR FOODS"},
+        {"t":"Camión N°2","pv":"30067719","d":"SFO","po":"4200064801","tr":"S / SPECIF.","ca":"16-18LB","cj":"55","q":24,"cl":"OCOMAR FOODS"},
+        {"t":"Camión N°2","pv":"30067745","d":"MIA","po":"4200064853","tr":"TRIM D","ca":"3-4LB","cj":"35","q":30,"cl":"OFF THE DOCK NASHVILLE LLC"},
+        {"t":"Camión N°2","pv":"30067745","d":"MIA","po":"4200064853","tr":"TRIM D","ca":"2-3LB","cj":"35","q":3,"cl":"OFF THE DOCK NASHVILLE LLC"},
+        {"t":"Camión N°2","pv":"30067745","d":"MIA","po":"4200064879","tr":"TRIM D","ca":"3-4LB","cj":"35","q":40,"cl":"INCREDIBLE FISH A DIVISION OF NORTH STAR"},
+        {"t":"Camión N°2","pv":"30067745","d":"MIA","po":"4200064879","tr":"TRIM D","ca":"2-3LB","cj":"35","q":19,"cl":"INCREDIBLE FISH A DIVISION OF NORTH STAR"},
+        {"t":"Camión N°2","pv":"30067745","d":"MIA","po":"4200064879","tr":"TRIM E","ca":"3-4LB","cj":"35","q":12,"cl":"INCREDIBLE FISH A DIVISION OF NORTH STAR"},
+        {"t":"Camión N°2","pv":"30067745","d":"MIA","po":"4200064881","tr":"TRIM E","ca":"2-3LB","cj":"10","q":60,"cl":"INCREDIBLE FISH - HOUSTON DIVISION"},
+        {"t":"Camión N°2","pv":"30067745","d":"MIA","po":"4200064881","tr":"TRIM E","ca":"3-4LB","cj":"35","q":10,"cl":"INCREDIBLE FISH - HOUSTON DIVISION"},
+        {"t":"Camión N°2","pv":"30067745","d":"MIA","po":"4200064882","tr":"TRIM D","ca":"3-4LB","cj":"35","q":15,"cl":"INCREDIBLE FISH A DIVISION OF NORTH STAR"},
+        {"t":"Camión N°2","pv":"30067750","d":"MIA","po":"4200064852","tr":"S / SPECIF.","ca":"12-14LB","cj":"55","q":10,"cl":"EDDIE M'S LLC"},
+        {"t":"Camión N°2","pv":"30067750","d":"MIA","po":"4200064856","tr":"S / SPECIF.","ca":"12-14LB","cj":"55","q":4,"cl":"SEAFOOD SUPPLY COMPANY"},
+        {"t":"Camión N°2","pv":"30067750","d":"MIA","po":"4200064868","tr":"S / SPECIF.","ca":"14-16LB","cj":"55","q":55,"cl":"TRUE WORLD FOODS COLUMBUS LLC"},
+        {"t":"Camión N°2","pv":"30067750","d":"MIA","po":"4200064868","tr":"S / SPECIF.","ca":"12-14LB","cj":"55","q":5,"cl":"TRUE WORLD FOODS COLUMBUS LLC"},
+        {"t":"Camión N°2","pv":"30067750","d":"MIA","po":"4200064869","tr":"S / SPECIF.","ca":"12-14LB","cj":"55","q":2,"cl":"PAPPAS RESTAURANT INC"},
+        {"t":"Camión N°2","pv":"30067750","d":"MIA","po":"4200064870","tr":"S / SPECIF.","ca":"12-14LB","cj":"55","q":1,"cl":"OFF THE DOCK NASHVILLE LLC"},
+        {"t":"Camión N°2","pv":"30067753","d":"MIA","po":"4200064867","tr":"S / SPECIF.","ca":"12-14LB","cj":"55","q":30,"cl":"SEA LION INTERNATIONAL INC"},
+        {"t":"Camión N°2","pv":"30067753","d":"MIA","po":"4200064867","tr":"TRIM D","ca":"3-4LB","cj":"35","q":10,"cl":"SEA LION INTERNATIONAL INC"},
+        {"t":"Camión N°2","pv":"30067755","d":"MIA","po":"4200064863","tr":"TRIM D","ca":"3-4LB","cj":"35","q":50,"cl":"SEAFARERS INC"},
+        {"t":"Camión N°2","pv":"30067755","d":"MIA","po":"4200064863","tr":"TRIM D","ca":"2-3LB","cj":"35","q":25,"cl":"SEAFARERS INC"},
+        {"t":"Camión N°2","pv":"30067593","d":"KIX","po":"22005432","tr":"Filete TA IVP","ca":"3-4 lbs","cj":"35","q":210,"cl":"Shokuryu.Co.Ltd"},
+        {"t":"Camión N°2","pv":"30067591","d":"NRT","po":"22005430","tr":"Filete TA IVP","ca":"3-4 lbs","cj":"35","q":60,"cl":"TOYO REIZO CO., LTD."},
+        {"t":"Camión N°2","pv":"30067591","d":"NRT","po":"22005430","tr":"Filete TA BULK","ca":"3-4 lbs","cj":"35","q":150,"cl":"TOYO REIZO CO., LTD."},
+        {"t":"Camión N°3","pv":"30067754","d":"JFK","po":"4200064865","tr":"TRIM D","ca":"3-4LB","cj":"10","q":180,"cl":"NEBRASKALAND INC"},
+        {"t":"Camión N°3","pv":"30067754","d":"JFK","po":"4200064866","tr":"TRIM D","ca":"4-5LB","cj":"35","q":190,"cl":"CATSMO LLC"},
+        {"t":"Camión N°3","pv":"30067760","d":"LAX","po":"4200064847","tr":"S / SPECIF.","ca":"14-16LB","cj":"55","q":20,"cl":"OCEAN PROVIDENCE LAS VEGAS, LLC"},
+        {"t":"Camión N°3","pv":"30067760","d":"LAX","po":"4200064847","tr":"S / SPECIF.","ca":"16-18LB","cj":"55","q":15,"cl":"OCEAN PROVIDENCE LAS VEGAS, LLC"},
+        {"t":"Camión N°3","pv":"30067760","d":"LAX","po":"4200064858","tr":"TRIM E","ca":"3-4LB","cj":"35","q":10,"cl":"STOCK YARDS PHOENIX"},
+        {"t":"Camión N°3","pv":"30067760","d":"LAX","po":"4200064880","tr":"TRIM E","ca":"3-4LB","cj":"10","q":40,"cl":"INCREDIBLE FISH A DIVISION OF NORTH STAR"},
+        {"t":"Camión N°3","pv":"30067760","d":"LAX","po":"4200064880","tr":"TRIM D","ca":"3-4LB","cj":"10","q":25,"cl":"INCREDIBLE FISH A DIVISION OF NORTH STAR"},
+        {"t":"Camión N°3","pv":"30067773","d":"MIA","po":"4200064887","tr":"TRIM D","ca":"2-3LB","cj":"10","q":500,"cl":"EURO USA"},
+        {"t":"Camión N°3","pv":"30067773","d":"MIA","po":"4200064887","tr":"TRIM E","ca":"2-3LB","cj":"10","q":400,"cl":"EURO USA"},
+        {"t":"Camión N°3","pv":"30067747","d":"MIA","po":"4200064851","tr":"TRIM D","ca":"3-4LB","cj":"10","q":100,"cl":"DIXON FISHERIES"},
+        {"t":"Camión N°3","pv":"30067747","d":"MIA","po":"4200064860","tr":"TRIM D","ca":"2-3LB","cj":"10","q":80,"cl":"WHAT CHEFS WANT - DENVER"},
+        {"t":"Camión N°3","pv":"30067747","d":"MIA","po":"4200064864","tr":"TRIM D","ca":"3-4LB","cj":"10","q":70,"cl":"SHAMROCK FOODS COMPANY"},
+        {"t":"Camión N°3","pv":"30067747","d":"MIA","po":"4200064872","tr":"TRIM D","ca":"2-3LB","cj":"10","q":100,"cl":"STOCK YARDS LEXINGTON"},
+        {"t":"Camión N°3","pv":"30067747","d":"MIA","po":"4200064874","tr":"TRIM D","ca":"2-3LB","cj":"10","q":80,"cl":"STOCK YARDS"},
+        {"t":"Camión N°3","pv":"30067747","d":"MIA","po":"4200064874","tr":"TRIM D","ca":"3-4LB","cj":"10","q":40,"cl":"STOCK YARDS"},
+        {"t":"Camión N°4","pv":"30067395","d":"Bogotá [BOG]","po":"22005406","tr":"HON","ca":"5-6 kgs","cj":"55","q":8,"cl":"CENCOSUD COLOMBIA S.A."},
+        {"t":"Camión N°4","pv":"30067395","d":"Bogotá [BOG]","po":"22005406","tr":"Filete TD","ca":"3-4 lbs","cj":"35","q":390,"cl":"CENCOSUD COLOMBIA S.A."},
+        {"t":"Camión N°4","pv":"30067401","d":"Lima [LIM]","po":"22005410","tr":"Filete TD","ca":"3-4 lbs","cj":"35","q":211,"cl":"CENCOSUD RETAIL PERU SA"},
+        {"t":"Camión N°4","pv":"30067758","d":"MIA","po":"4200064849","tr":"TRIM D","ca":"2-3LB","cj":"35","q":300,"cl":"MAXIMUM SEAFOOD"},
+        {"t":"Camión N°5","pv":"30067759","d":"MIA","po":"4200064855","tr":"TRIM D","ca":"2-3LB","cj":"35","q":599,"cl":"STAVIS SEAFOOD LLC"},
+        {"t":"Camión N°5","pv":"30067759","d":"MIA","po":"4200064855","tr":"TRIM D","ca":"3-4LB","cj":"35","q":1,"cl":"STAVIS SEAFOOD LLC"},
+        {"t":"Camión N°6","pv":"30067748","d":"MIA","po":"4200064854","tr":"TRIM D","ca":"3-4LB","cj":"35","q":5,"cl":"MAINE SHELLFISH"},
+        {"t":"Camión N°6","pv":"30067748","d":"MIA","po":"4200064877","tr":"TRIM D","ca":"2-3LB","cj":"35","q":107,"cl":"INCREDIBLE FISH - CHICAGO DIVISION"},
+        {"t":"Camión N°6","pv":"30067748","d":"MIA","po":"4200064877","tr":"TRIM D","ca":"3-4LB","cj":"35","q":86,"cl":"INCREDIBLE FISH - CHICAGO DIVISION"},
+        {"t":"Camión N°6","pv":"30067748","d":"MIA","po":"4200064878","tr":"TRIM E","ca":"2-3LB","cj":"35","q":10,"cl":"INCREDIBLE FISH - OHIO DIVISION"},
+        {"t":"Camión N°6","pv":"30067751","d":"MIA","po":"4200064871","tr":"TRIM D","ca":"2-3LB","cj":"35","q":325,"cl":"STAVIS SEAFOOD LLC"},
+        {"t":"Camión N°6","pv":"30067752","d":"MIA","po":"4200064859","tr":"TRIM E","ca":"2-3LB","cj":"35","q":10,"cl":"INCREDIBLE FISH - TRINITY SEAFOOD A DIVI"},
+        {"t":"Camión N°6","pv":"30067752","d":"MIA","po":"4200064859","tr":"TRIM D","ca":"4-5LB","cj":"35","q":10,"cl":"INCREDIBLE FISH - TRINITY SEAFOOD A DIVI"},
+        {"t":"Camión N°6","pv":"30067752","d":"MIA","po":"4200064860","tr":"TRIM D","ca":"2-3LB","cj":"35","q":18,"cl":"WHAT CHEFS WANT - DENVER"},
+        {"t":"Camión N°6","pv":"30067752","d":"MIA","po":"4200064872","tr":"TRIM E","ca":"2-3LB","cj":"35","q":50,"cl":"STOCK YARDS LEXINGTON"},
+        {"t":"Camión N°6","pv":"30067752","d":"MIA","po":"4200064872","tr":"TRIM D","ca":"3-4LB","cj":"35","q":10,"cl":"STOCK YARDS LEXINGTON"},
+        {"t":"Camión N°6","pv":"30067752","d":"MIA","po":"4200064872","tr":"TRIM E","ca":"3-4LB","cj":"35","q":10,"cl":"STOCK YARDS LEXINGTON"},
+        {"t":"Camión N°6","pv":"30067752","d":"MIA","po":"4200064873","tr":"TRIM D","ca":"3-4LB","cj":"35","q":100,"cl":"INCREDIBLE FISH - CENTRAL ORLANDO DIV"},
+        {"t":"Camión N°7","pv":"30067746","d":"MIA","po":"4200064850","tr":"TRIM D","ca":"3-4LB","cj":"35","q":300,"cl":"HONEY SMOKED FISH HOLDINGS LLC"},
+        {"t":"Camión N°7","pv":"30067746","d":"MIA","po":"4200064861","tr":"PORC.NORM.","ca":"8-8OZ","cj":"10","q":60,"cl":"SAMUELS & SON SEAFOOD-PHILADELPHIA"},
+        {"t":"Camión N°7","pv":"30067749","d":"MIA","po":"4200064857","tr":"TRIM D","ca":"3-4LB","cj":"35","q":5,"cl":"LOWCOUNTRY SHELLFISH CO. INC"},
+        {"t":"Camión N°7","pv":"30067749","d":"MIA","po":"4200064875","tr":"TRIM D","ca":"3-4LB","cj":"35","q":75,"cl":"INCREDIBLE FISH - ATLANTA DIVISION"},
+        {"t":"Camión N°7","pv":"30067749","d":"MIA","po":"4200064875","tr":"TRIM E","ca":"2-3LB","cj":"35","q":30,"cl":"INCREDIBLE FISH - ATLANTA DIVISION"},
+        {"t":"Camión N°7","pv":"30067749","d":"MIA","po":"4200064875","tr":"TRIM D","ca":"2-3LB","cj":"35","q":10,"cl":"INCREDIBLE FISH - ATLANTA DIVISION"},
+        {"t":"Camión N°7","pv":"30067749","d":"MIA","po":"4200064876","tr":"TRIM D","ca":"3-4LB","cj":"35","q":80,"cl":"INCREDIBLE FISH - MID ATLANTIC"},
+        {"t":"Camión N°7","pv":"30067749","d":"MIA","po":"4200064876","tr":"TRIM D","ca":"4-5LB","cj":"35","q":8,"cl":"INCREDIBLE FISH - MID ATLANTIC"},
+        {"t":"Camión N°7","pv":"30067768","d":"MIA","po":"4200064848","tr":"TRIM D","ca":"2-3LB","cj":"35","q":80,"cl":"EXPORT PACKERS SEAFOOD LIMITED (FR)"},
+        {"t":"Camión N°7","pv":"30067768","d":"MIA","po":"4200064848","tr":"TRIM D","ca":"3-4LB","cj":"35","q":80,"cl":"EXPORT PACKERS SEAFOOD LIMITED (FR)"},
+        {"t":"Camión N°8","pv":"30067756","d":"SFO","po":"4200064816","tr":"TRIM D","ca":"3-4LB","cj":"35","q":35,"cl":"OCOMAR FOODS"},
+        {"t":"Camión N°8","pv":"30067762","d":"MIA","po":"4200064855","tr":"TRIM D","ca":"2-3LB","cj":"35","q":399,"cl":"STAVIS SEAFOOD LLC"},
+        {"t":"Camión N°8","pv":"30067762","d":"MIA","po":"4200064855","tr":"TRIM D","ca":"3-4LB","cj":"35","q":1,"cl":"STAVIS SEAFOOD LLC"},
+        {"t":"Camión N°8","pv":"30067774","d":"MIA","po":"4200064889","tr":"TRIM D","ca":"3-4LB","cj":"35","q":75,"cl":"BEACON FISHERIES"},
+        {"t":"Camión N°8","pv":"30067757","d":"MIA","po":"4200064862","tr":"TRIM D","ca":"3-4LB","cj":"35","q":85,"cl":"AQUAGOLD SEAFOOD COMPANY, LLC"},
+        {"t":"Camión N°8","pv":"30067757","d":"MIA","po":"4200064862","tr":"TRIM D","ca":"3-4LB","cj":"10","q":80,"cl":"AQUAGOLD SEAFOOD COMPANY, LLC"},
+        {"t":"Camión N°8","pv":"30067757","d":"MIA","po":"4200064862","tr":"TRIM D","ca":"4-5LB","cj":"35","q":25,"cl":"AQUAGOLD SEAFOOD COMPANY, LLC"},
+        {"t":"Camión N°8","pv":"30067757","d":"MIA","po":"4200064862","tr":"TRIM D","ca":"2-3LB","cj":"10","q":50,"cl":"AQUAGOLD SEAFOOD COMPANY, LLC"},
+        {"t":"Camión N°8","pv":"30067757","d":"MIA","po":"4200064862","tr":"TRIM E","ca":"3-4LB","cj":"35","q":8,"cl":"AQUAGOLD SEAFOOD COMPANY, LLC"},
+        {"t":"Camión N°9","pv":"30067771","d":"MIA","po":"4200064886","tr":"TRIM D","ca":"2-3LB","cj":"35","q":770,"cl":"BEAVER STREET FISHERIES, INC."}
+      ];
+
+      const SAMPLE_STOCK = [
+        {"lote":"20089076","kt":"S/ESPECIF","kp":"BULK","kc":"4-5","kj":"75","e":13,"pcd":0,"pcr":13,"oth":0,"pal":1,"kg":400.0,"dest":"OTROS CLIENTES FRESCOS.","bod":"PCR"},
+        {"lote":"20089076","kt":"TRIM D","kp":"BULK","kc":"2-3","kj":"35","e":176,"pcd":176,"pcr":0,"oth":0,"pal":3,"kg":3000.0,"dest":"OTROS CLIENTES FRESCOS.","bod":"PCD"},
+        {"lote":"20089076","kt":"TRIM D","kp":"BULK","kc":"3-4","kj":"35","e":50,"pcd":50,"pcr":0,"oth":0,"pal":2,"kg":800.0,"dest":"OTROS CLIENTES FRESCOS.","bod":"PCD"},
+        {"lote":"20089076","kt":"TRIM E","kp":"BULK","kc":"2-3","kj":"35","e":16,"pcd":16,"pcr":0,"oth":0,"pal":1,"kg":240.0,"dest":"OTROS CLIENTES FRESCOS.","bod":"PCD"},
+        {"lote":"30067383","kt":"TRIM A","kp":"BULK","kc":"3-4","kj":"35","e":1,"pcd":1,"pcr":0,"oth":0,"pal":1,"kg":17.9,"dest":"OTROS CLIENTES FRESCOS.","bod":"PCD"},
+        {"lote":"30067395","kt":"S/ESPECIF","kp":"BULK","kc":"5-6","kj":"75","e":8,"pcd":0,"pcr":8,"oth":0,"pal":1,"kg":250.0,"dest":"OTROS CLIENTES FRESCOS.","bod":"PCR"},
+        {"lote":"30067395","kt":"TRIM D","kp":"BULK","kc":"3-4","kj":"35","e":388,"pcd":1,"pcr":387,"oth":0,"pal":9,"kg":6300.0,"dest":"OTROS CLIENTES FRESCOS.","bod":"PCD, PCR"},
+        {"lote":"30067401","kt":"TRIM D","kp":"BULK","kc":"3-4","kj":"35","e":209,"pcd":0,"pcr":209,"oth":0,"pal":4,"kg":3400.0,"dest":"OTROS CLIENTES FRESCOS.","bod":"PCR"},
+        {"lote":"30067406","kt":"TRIM D","kp":"BULK","kc":"2-3","kj":"35","e":726,"pcd":0,"pcr":726,"oth":0,"pal":13,"kg":11781.9,"dest":"OTROS CLIENTES FRESCOS.","bod":"PCR"},
+        {"lote":"30067586","kt":"TRIM A","kp":"IVP","kc":"3-4","kj":"35","e":14,"pcd":0,"pcr":14,"oth":0,"pal":1,"kg":153.1,"dest":"OTROS CLIENTES FRESCOS.","bod":"PCR"},
+        {"lote":"30067591","kt":"TRIM A","kp":"BULK","kc":"3-4","kj":"35","e":95,"pcd":0,"pcr":95,"oth":0,"pal":2,"kg":1487.2,"dest":"OTROS CLIENTES FRESCOS.","bod":"PCR"},
+        {"lote":"30067591","kt":"TRIM A","kp":"IVP","kc":"3-4","kj":"35","e":50,"pcd":0,"pcr":50,"oth":0,"pal":1,"kg":690.4,"dest":"OTROS CLIENTES FRESCOS.","bod":"PCR"},
+        {"lote":"30067593","kt":"TRIM A","kp":"IVP","kc":"3-4","kj":"35","e":186,"pcd":0,"pcr":186,"oth":0,"pal":3,"kg":2615.7,"dest":"OTROS CLIENTES FRESCOS.","bod":"PCR"},
+        {"lote":"30067604","kt":"S/ESPECIF","kp":"BULK","kc":"10-12","kj":"75","e":570,"pcd":393,"pcr":177,"oth":0,"pal":36,"kg":17003.4,"dest":"OTROS CLIENTES FRESCOS BRASIL","bod":"PCD, PCR"},
+        {"lote":"30067604","kt":"S/ESPECIF","kp":"BULK","kc":"12-14","kj":"75","e":93,"pcd":90,"pcr":3,"oth":0,"pal":10,"kg":2815.7,"dest":"OTROS CLIENTES FRESCOS BRASIL","bod":"PCD, PCR"},
+        {"lote":"30067605","kt":"S/ESPECIF","kp":"BULK","kc":"10-12","kj":"75","e":21,"pcd":0,"pcr":21,"oth":0,"pal":3,"kg":630.8,"dest":"OTROS CLIENTES FRESCOS BRASIL","bod":"PCR"},
+        {"lote":"30067605","kt":"S/ESPECIF","kp":"BULK","kc":"12-14","kj":"75","e":121,"pcd":0,"pcr":121,"oth":0,"pal":7,"kg":3711.5,"dest":"OTROS CLIENTES FRESCOS BRASIL","bod":"PCR"},
+        {"lote":"30067606","kt":"S/ESPECIF","kp":"BULK","kc":"12-14","kj":"75","e":90,"pcd":0,"pcr":90,"oth":0,"pal":5,"kg":2799.6,"dest":"OTROS CLIENTES FRESCOS BRASIL","bod":"PCR"},
+        {"lote":"30067703","kt":"S/ESPECIF","kp":"BULK","kc":"10-12","kj":"75","e":555,"pcd":0,"pcr":555,"oth":0,"pal":39,"kg":16371.2,"dest":"OTROS CLIENTES FRESCOS BRASIL","bod":"PCR"},
+        {"lote":"30067703","kt":"S/ESPECIF","kp":"BULK","kc":"12-14","kj":"75","e":108,"pcd":0,"pcr":108,"oth":0,"pal":13,"kg":3146.1,"dest":"OTROS CLIENTES FRESCOS BRASIL","bod":"PCR"},
+        {"lote":"4200062389","kt":"TRIM D","kp":"BULK","kc":"2-3","kj":"35","e":30,"pcd":0,"pcr":0,"oth":30,"pal":4,"kg":497.5,"dest":"A.-MULTIEXPORT FOODS USA","bod":"A09"},
+        {"lote":"4200062389","kt":"TRIM D","kp":"BULK","kc":"3-4","kj":"35","e":3,"pcd":0,"pcr":0,"oth":3,"pal":2,"kg":50.1,"dest":"A.-MULTIEXPORT FOODS USA","bod":"A09"},
+        {"lote":"4200064699","kt":"PORCION","kp":"BULK","kc":"6.5-6.5","kj":"10","e":23,"pcd":0,"pcr":23,"oth":0,"pal":1,"kg":112.9,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064770","kt":"TRIM D","kp":"BULK","kc":"1-2","kj":"35","e":5,"pcd":0,"pcr":5,"oth":0,"pal":1,"kg":82.1,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064780","kt":"TRIM D","kp":"BULK","kc":"2-3","kj":"35","e":70,"pcd":70,"pcr":0,"oth":0,"pal":2,"kg":1165.4,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCD"},
+        {"lote":"4200064799","kt":"TRIM D","kp":"BULK","kc":"3-4","kj":"10","e":21,"pcd":0,"pcr":21,"oth":0,"pal":2,"kg":108.8,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064813","kt":"BACKSIDE","kp":"BULK","kc":"1.7-5","kj":"35","e":13,"pcd":13,"pcr":0,"oth":0,"pal":1,"kg":213.2,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCD"},
+        {"lote":"4200064815","kt":"BACKSIDE","kp":"BULK","kc":"1.7-5","kj":"35","e":1,"pcd":1,"pcr":0,"oth":0,"pal":1,"kg":16.8,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCD"},
+        {"lote":"4200064847","kt":"S/ESPECIF","kp":"BULK","kc":"14-16","kj":"55","e":20,"pcd":0,"pcr":20,"oth":0,"pal":1,"kg":396.5,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064848","kt":"TRIM D","kp":"BULK","kc":"2-3","kj":"35","e":500,"pcd":500,"pcr":0,"oth":0,"pal":17,"kg":8175.9,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCD"},
+        {"lote":"4200064848","kt":"TRIM D","kp":"BULK","kc":"3-4","kj":"35","e":400,"pcd":350,"pcr":50,"oth":0,"pal":12,"kg":6667.9,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCD, PCR"},
+        {"lote":"4200064849","kt":"TRIM D","kp":"BULK","kc":"2-3","kj":"35","e":300,"pcd":0,"pcr":300,"oth":0,"pal":6,"kg":4930.2,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064850","kt":"TRIM D","kp":"BULK","kc":"3-4","kj":"35","e":300,"pcd":0,"pcr":300,"oth":0,"pal":7,"kg":5040.3,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064852","kt":"S/ESPECIF","kp":"BULK","kc":"12-14","kj":"55","e":8,"pcd":0,"pcr":8,"oth":0,"pal":1,"kg":183.3,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064853","kt":"TRIM D","kp":"BULK","kc":"2-3","kj":"35","e":3,"pcd":0,"pcr":3,"oth":0,"pal":1,"kg":49.7,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064853","kt":"TRIM D","kp":"BULK","kc":"3-4","kj":"35","e":28,"pcd":0,"pcr":28,"oth":0,"pal":1,"kg":455.5,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064854","kt":"TRIM D","kp":"BULK","kc":"3-4","kj":"35","e":5,"pcd":0,"pcr":5,"oth":0,"pal":1,"kg":82.9,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064855","kt":"TRIM D","kp":"BULK","kc":"2-3","kj":"35","e":220,"pcd":0,"pcr":220,"oth":0,"pal":5,"kg":3610.5,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064856","kt":"S/ESPECIF","kp":"BULK","kc":"12-14","kj":"55","e":2,"pcd":0,"pcr":2,"oth":0,"pal":1,"kg":46.4,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064857","kt":"TRIM D","kp":"BULK","kc":"3-4","kj":"35","e":5,"pcd":0,"pcr":5,"oth":0,"pal":1,"kg":81.8,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064860","kt":"TRIM D","kp":"BULK","kc":"2-3","kj":"35","e":5,"pcd":0,"pcr":5,"oth":0,"pal":1,"kg":80.1,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064862","kt":"TRIM D","kp":"BULK","kc":"3-4","kj":"35","e":34,"pcd":0,"pcr":34,"oth":0,"pal":2,"kg":563.3,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064862","kt":"TRIM D","kp":"BULK","kc":"4-5","kj":"35","e":15,"pcd":0,"pcr":15,"oth":0,"pal":1,"kg":262.3,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064864","kt":"TRIM D","kp":"BULK","kc":"3-4","kj":"10","e":6,"pcd":0,"pcr":6,"oth":0,"pal":1,"kg":29.4,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064867","kt":"S/ESPECIF","kp":"BULK","kc":"12-14","kj":"55","e":30,"pcd":0,"pcr":30,"oth":0,"pal":1,"kg":680.5,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064868","kt":"S/ESPECIF","kp":"BULK","kc":"12-14","kj":"55","e":3,"pcd":0,"pcr":3,"oth":0,"pal":2,"kg":69.2,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064868","kt":"S/ESPECIF","kp":"BULK","kc":"14-16","kj":"55","e":18,"pcd":0,"pcr":18,"oth":0,"pal":1,"kg":354.6,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064869","kt":"S/ESPECIF","kp":"BULK","kc":"12-14","kj":"55","e":1,"pcd":0,"pcr":1,"oth":0,"pal":1,"kg":23.0,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064871","kt":"TRIM D","kp":"BULK","kc":"2-3","kj":"35","e":121,"pcd":0,"pcr":121,"oth":0,"pal":3,"kg":1978.3,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064872","kt":"TRIM E","kp":"BULK","kc":"2-3","kj":"35","e":21,"pcd":0,"pcr":21,"oth":0,"pal":2,"kg":340.4,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"},
+        {"lote":"4200064886","kt":"TRIM D","kp":"BULK","kc":"2-3","kj":"35","e":188,"pcd":0,"pcr":188,"oth":0,"pal":6,"kg":3154.2,"dest":"A.-MULTIEXPORT FOODS USA","bod":"PCR"}
+      ];
+
+      // =========================================================================
+      // 2. UTILIDADES SEGURAS Y NORMALIZACIÓN DE LLAVES
+      // =========================================================================
+      const APP_VERSION = 'Versión 1.2';
+      const STORAGE_KEY = 'amsa_despacho_v1_2_baseline';
+      let memoryFallbackStorage = null;
+
+      function saveStateSafe(obj) {
+        try {
+          const raw = JSON.stringify(obj);
+          memoryFallbackStorage = raw;
+          window.localStorage.setItem(STORAGE_KEY, raw);
+        } catch (e) {
+          // Respaldo silencioso en memoria si el entorno restringe localStorage
+        }
+      }
+
+      function loadStateSafe() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY) || memoryFallbackStorage;
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function clearStorageSafe() {
+        memoryFallbackStorage = null;
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          // Ignorar
+        }
+      }
+
+      function escapeHtml(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtInt(n) {
+        return Math.round(Number(n) || 0).toLocaleString('es-CL');
+      }
+
+      function fmtPct(n) {
+        return (Number(n) || 0).toFixed(1) + '%';
+      }
+
+      function nowTimeStr() {
+        const d = new Date();
+        return d.toTimeString().split(' ')[0];
+      }
+
+      function normTrim(t) {
+        const s = String(t || '').toUpperCase().replace(/\s+/g, ' ').trim();
+        if (!s || s.includes('SPECIF') || s === 'HON') return 'S/ESPECIF';
+        if (s.includes('PORT') || s.includes('PORC')) return 'PORCION';
+        if (/\bTA\b/.test(s) || s.includes('TRIM A')) return 'TRIM A';
+        if (/\bTD\b/.test(s) || s.includes('TRIM D')) return 'TRIM D';
+        if (/\bTE\b/.test(s) || s.includes('TRIM E')) return 'TRIM E';
+        if (s.includes('BACKSIDE')) return 'BACKSIDE';
+        return s;
+      }
+
+      function normPresInst(t) {
+        const s = String(t || '').toUpperCase().trim();
+        if (s.includes('IVP')) return 'IVP';
+        if (s.includes('BULK')) return 'BULK';
+        return '';
+      }
+
+      function normPresStock(p) {
+        const s = String(p || '').toUpperCase().trim();
+        if (s.includes('MULT') || s.includes('IVP') || s.includes('VACIO')) return 'IVP';
+        return 'BULK';
+      }
+
+      function normCal(c) {
+        const s = String(c || '').toUpperCase().replace(/,/g, '.').trim();
+        if (s.includes('8') && s.includes('OZ')) return '8 OZ';
+        const nums = s.match(/\d+(?:\.\d+)?/g);
+        if (nums && nums.length >= 2) return `${nums[0]}-${nums[1]}`;
+        return s;
+      }
+
+      function normCaja(c) {
+        const nums = String(c || '').match(/\d+/);
+        return nums ? nums[0] : String(c || '').trim();
+      }
+
+      function cleanIdStr(v) {
+        if (v === null || v === undefined) return '';
+        let s = String(v).trim();
+        if (/^\d+\.0$/.test(s)) s = s.slice(0, -2);
+        return s;
+      }
+
+      function truckNumber(id) {
+        const m = String(id || '').match(/(\d+)/);
+        return m ? parseInt(m[1], 10) : 999;
+      }
+
+      function showToast(title, msg, kind) {
+        const area = document.getElementById('toast-area');
+        if (!area) return;
+        const el = document.createElement('div');
+        el.className = 'toast' + (kind === 'warn' ? ' warn' : kind === 'err' ? ' err' : '');
+        el.innerHTML = `<div class="toast-title">${escapeHtml(title)}</div><div class="toast-msg">${escapeHtml(msg)}</div>`;
+        area.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 4200);
+      }
+
+      // =========================================================================
+      // 3. MOTOR NATIVO ZIP + XML STREAMING (INMUNE A CSP Y ARCHIVOS 15MB+)
+      // =========================================================================
+      function readUint16LE(view, offset) {
+        return view.getUint16(offset, true);
+      }
+
+      function readUint32LE(view, offset) {
+        return view.getUint32(offset, true);
+      }
+
+      async function inflateRawBuffer(compressedBytes) {
+        if (typeof DecompressionStream === 'undefined') {
+          throw new Error('Este navegador no soporta DecompressionStream para descomprimir XLSX.');
+        }
+        const ds = new DecompressionStream('deflate-raw');
+        const writer = ds.writable.getWriter();
+        writer.write(compressedBytes);
+        writer.close();
+        const resp = new Response(ds.readable);
+        const ab = await resp.arrayBuffer();
+        return new Uint8Array(ab);
+      }
+
+      async function readZipEntries(arrayBuffer) {
+        const bytes = new Uint8Array(arrayBuffer);
+        const view = new DataView(arrayBuffer);
+        const len = bytes.length;
+        const decoder = new TextDecoder('utf-8');
+
+        // Buscar End of Central Directory (0x06054b50) desde el final
+        let eocdOffset = -1;
+        const minScan = Math.max(0, len - 65560);
+        for (let i = len - 22; i >= minScan; i--) {
+          if (
+            bytes[i] === 0x50 &&
+            bytes[i + 1] === 0x4b &&
+            bytes[i + 2] === 0x05 &&
+            bytes[i + 3] === 0x06
+          ) {
+            eocdOffset = i;
+            break;
+          }
+        }
+        if (eocdOffset < 0) {
+          throw new Error('Archivo no válido o corrupto (no se encontró cabecera ZIP/XLSX).');
+        }
+
+        const cdEntries = readUint16LE(view, eocdOffset + 10);
+        const cdOffset = readUint32LE(view, eocdOffset + 16);
+
+        const entries = {};
+        let ptr = cdOffset;
+        for (let idx = 0; idx < cdEntries && ptr + 46 <= len; idx++) {
+          const sig = readUint32LE(view, ptr);
+          if (sig !== 0x02014b50) break;
+          const compMethod = readUint16LE(view, ptr + 10);
+          const compSize = readUint32LE(view, ptr + 20);
+          const uncompSize = readUint32LE(view, ptr + 24);
+          const fnLen = readUint16LE(view, ptr + 28);
+          const extraLen = readUint16LE(view, ptr + 30);
+          const commentLen = readUint16LE(view, ptr + 32);
+          const localHeaderOffset = readUint32LE(view, ptr + 42);
+
+          const rawName = decoder.decode(bytes.subarray(ptr + 46, ptr + 46 + fnLen));
+          const normName = rawName.replace(/^\/+/, '');
+          entries[normName] = {
+            name: normName,
+            compMethod,
+            compSize,
+            uncompSize,
+            localHeaderOffset
+          };
+
+          ptr += 46 + fnLen + extraLen + commentLen;
+        }
+
+        async function getEntryText(entryName) {
+          const entry = entries[entryName];
+          if (!entry) return null;
+          const lh = entry.localHeaderOffset;
+          if (lh + 30 > len) return null;
+          const fnLen = readUint16LE(view, lh + 26);
+          const exLen = readUint16LE(view, lh + 28);
+          const dataStart = lh + 30 + fnLen + exLen;
+          const compSlice = bytes.subarray(dataStart, dataStart + entry.compSize);
+
+          let outBytes;
+          if (entry.compMethod === 0) {
+            outBytes = compSlice;
+          } else if (entry.compMethod === 8) {
+            outBytes = await inflateRawBuffer(compSlice);
+          } else {
+            throw new Error(`Método de compresión ZIP no soportado (${entry.compMethod}).`);
+          }
+          return decoder.decode(outBytes);
+        }
+
+        return { entries, getEntryText };
+      }
+
+      function decodeXmlEntities(str) {
+        if (!str || str.indexOf('&') === -1) return str;
+        return str
+          .replace(/&amp;/g, '&')
+          .replace(/&lt;/g, '<')
+          .replace(/&gt;/g, '>')
+          .replace(/&quot;/g, '"')
+          .replace(/&apos;/g, "'")
+          .replace(/&#(\d+);/g, (_, d) => String.fromCharCode(parseInt(d, 10)))
+          .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+      }
+
+      function colLettersToIndex(letters) {
+        let col = 0;
+        for (let i = 0; i < letters.length; i++) {
+          col = col * 26 + (letters.charCodeAt(i) - 64);
+        }
+        return col - 1;
+      }
+
+      function parseSharedStringsXml(xmlText) {
+        if (!xmlText) return [];
+        const strings = [];
+        let pos = 0;
+        while (true) {
+          const siStart = xmlText.indexOf('<si', pos);
+          if (siStart === -1) break;
+          const siClose = xmlText.indexOf('</si>', siStart);
+          if (siClose === -1) break;
+          const block = xmlText.substring(siStart, siClose);
+          let combined = '';
+          let tPos = 0;
+          while (true) {
+            const tStart = block.indexOf('<t', tPos);
+            if (tStart === -1) break;
+            const gt = block.indexOf('>', tStart);
+            if (gt === -1) break;
+            if (block[gt - 1] === '/') {
+              tPos = gt + 1;
+              continue;
+            }
+            const tEnd = block.indexOf('</t>', gt);
+            if (tEnd === -1) break;
+            combined += decodeXmlEntities(block.substring(gt + 1, tEnd));
+            tPos = tEnd + 4;
+          }
+          strings.push(combined);
+          pos = siClose + 5;
+        }
+        return strings;
+      }
+
+      function parseWorksheetRowsStreaming(xmlText, sharedStrings, targetColsSet) {
+        const rows = [];
+        let pos = 0;
+        while (true) {
+          const rStart = xmlText.indexOf('<row', pos);
+          if (rStart === -1) break;
+          const rTagEnd = xmlText.indexOf('>', rStart);
+          if (rTagEnd === -1) break;
+          if (xmlText[rTagEnd - 1] === '/') {
+            pos = rTagEnd + 1;
+            continue;
+          }
+          const rClose = xmlText.indexOf('</row>', rTagEnd);
+          if (rClose === -1) break;
+
+          const rowBlock = xmlText.substring(rTagEnd + 1, rClose);
+          const rowMap = {};
+          let cPos = 0;
+          while (true) {
+            const cStart = rowBlock.indexOf('<c ', cPos);
+            if (cStart === -1) break;
+            const cTagEnd = rowBlock.indexOf('>', cStart);
+            if (cTagEnd === -1) break;
+            const openTag = rowBlock.substring(cStart, cTagEnd + 1);
+            const isSelfClosing = openTag.endsWith('/>');
+            const cClose = isSelfClosing ? cTagEnd : rowBlock.indexOf('</c>', cTagEnd);
+            if (cClose === -1) break;
+
+            const rMatch = openTag.match(/\br="([A-Z]+)\d+"/);
+            if (rMatch) {
+              const colIdx = colLettersToIndex(rMatch[1]);
+              if (!targetColsSet || targetColsSet.has(colIdx)) {
+                const tMatch = openTag.match(/\bt="([^"]+)"/);
+                const cellType = tMatch ? tMatch[1] : '';
+                if (!isSelfClosing) {
+                  const inner = rowBlock.substring(cTagEnd + 1, cClose);
+                  if (cellType === 'inlineStr') {
+                    const tOpen = inner.indexOf('<t');
+                    if (tOpen !== -1) {
+                      const tGt = inner.indexOf('>', tOpen);
+                      const tEnd = inner.indexOf('</t>', tGt);
+                      if (tGt !== -1 && tEnd !== -1) {
+                        rowMap[colIdx] = decodeXmlEntities(inner.substring(tGt + 1, tEnd));
+                      }
+                    }
+                  } else {
+                    const vOpen = inner.indexOf('<v>');
+                    if (vOpen !== -1) {
+                      const vEnd = inner.indexOf('</v>', vOpen + 3);
+                      if (vEnd !== -1) {
+                        const rawVal = inner.substring(vOpen + 3, vEnd);
+                        if (cellType === 's') {
+                          const sIdx = parseInt(rawVal, 10);
+                          rowMap[colIdx] = sharedStrings[sIdx] !== undefined ? sharedStrings[sIdx] : '';
+                        } else if (cellType === 'str' || cellType === 'e') {
+                          rowMap[colIdx] = decodeXmlEntities(rawVal);
+                        } else if (cellType === 'b') {
+                          rowMap[colIdx] = rawVal === '1' ? 'TRUE' : 'FALSE';
+                        } else {
+                          const num = Number(rawVal);
+                          rowMap[colIdx] = Number.isNaN(num) ? decodeXmlEntities(rawVal) : num;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            cPos = isSelfClosing ? cTagEnd + 1 : cClose + 4;
+          }
+
+          if (Object.keys(rowMap).length > 0) {
+            rows.push(rowMap);
+          }
+          pos = rClose + 6;
+        }
+        return rows;
+      }
+
+      async function parseExcelFile(file) {
+        const ab = await file.arrayBuffer();
+        const zip = await readZipEntries(ab);
+        const wbXml = await zip.getEntryText('xl/workbook.xml');
+        const relsXml = await zip.getEntryText('xl/_rels/workbook.xml.rels');
+        if (!wbXml || !relsXml) {
+          throw new Error('Estructura interna de libro Excel incompleta.');
+        }
+
+        // Mapear rId -> Target
+        const relMap = {};
+        const relRegex = /<Relationship\b[^>]*>/g;
+        let m;
+        while ((m = relRegex.exec(relsXml)) !== null) {
+          const tag = m[0];
+          const idM = tag.match(/\bId="([^"]+)"/);
+          const tgtM = tag.match(/\bTarget="([^"]+)"/);
+          if (idM && tgtM) {
+            let target = tgtM[1].replace(/^\/+/, '');
+            if (!target.startsWith('xl/')) target = 'xl/' + target;
+            relMap[idM[1]] = target;
+          }
+        }
+
+        // Mapear hojas
+        const sheets = [];
+        const sheetRegex = /<sheet\b[^>]*>/g;
+        while ((m = sheetRegex.exec(wbXml)) !== null) {
+          const tag = m[0];
+          const nameM = tag.match(/\bname="([^"]+)"/);
+          const rIdM = tag.match(/\br:id="([^"]+)"/);
+          if (nameM && rIdM && relMap[rIdM[1]]) {
+            sheets.push({
+              name: decodeXmlEntities(nameM[1]),
+              path: relMap[rIdM[1]]
+            });
+          }
+        }
+
+        const ssXml = await zip.getEntryText('xl/sharedStrings.xml');
+        const sharedStrings = parseSharedStringsXml(ssXml);
+
+        const sheetNamesLower = sheets.map(s => s.name.toLowerCase());
+        const isStockFile = sheetNamesLower.some(n => n.includes('stock'));
+        const isInstFile = sheetNamesLower.some(n => n.includes('instruc'));
+
+        if (isStockFile && !isInstFile) {
+          const targetSheet = sheets.find(s => s.name.toLowerCase().includes('stock')) || sheets[0];
+          const sheetXml = await zip.getEntryText(targetSheet.path);
+          return parseStockXml(sheetXml, sharedStrings, file.name);
+        }
+
+        if (isInstFile) {
+          // Leer exclusivamente la pestaña 'Instrucción de despacho' (nunca 'Base')
+          const targetSheet =
+            sheets.find(s => s.name.toLowerCase().trim() === 'instrucción de despacho') ||
+            sheets.find(s => s.name.toLowerCase().includes('instrucci')) ||
+            sheets[0];
+          const sheetXml = await zip.getEntryText(targetSheet.path);
+          return parseInstructivoXml(sheetXml, sharedStrings, file.name);
+        }
+
+        // Detección por contenido si el nombre de hoja no es estándar
+        const firstXml = await zip.getEntryText(sheets[0].path);
+        const sampleRows = parseWorksheetRowsStreaming(firstXml.slice(0, 60000), sharedStrings, null);
+        const flatText = sampleRows
+          .slice(0, 15)
+          .map(r => Object.values(r).join(' '))
+          .join(' ')
+          .toUpperCase();
+        if (flatText.includes('LOTE NUMBER') || flatText.includes('DSC BODEGA') || flatText.includes('CAJA MASTER')) {
+          return parseStockXml(firstXml, sharedStrings, file.name);
+        }
+        return parseInstructivoXml(firstXml, sharedStrings, file.name);
+      }
+
+      // =========================================================================
+      // 4. PARSEO DE INSTRUCTIVO DE DESPACHO (EXCLUSIVO HOJA INSTRUCCIÓN)
+      // =========================================================================
+      function parseInstructivoXml(sheetXml, sharedStrings, fileName) {
+        const rows = parseWorksheetRowsStreaming(sheetXml, sharedStrings, null);
+        const trucks = [];
+        const items = [];
+        let i = 0;
+        const n = rows.length;
+
+        while (i < n) {
+          const row = rows[i];
+          let foundTruck = null;
+          let foundCol = null;
+          for (let c = 0; c <= 7; c++) {
+            const val = row[c] !== undefined ? String(row[c]).trim() : '';
+            if (/^Camión\s*N/i.test(val)) {
+              foundTruck = val;
+              foundCol = c;
+              break;
+            }
+          }
+
+          if (foundTruck) {
+            const r1 = rows[i + 1] || {};
+            const r2 = rows[i + 2] || {};
+            const r3 = rows[i + 3] || {};
+            const trans = r1[foundCol] !== undefined ? String(r1[foundCol]).trim() : '';
+            const obs = r1[11] !== undefined ? String(r1[11]).trim() : '';
+            const chof = r2[4] !== undefined ? String(r2[4]).trim() : '';
+            const hp = r2[8] !== undefined ? String(r2[8]).trim() : '';
+            const ramp = r3[4] !== undefined ? String(r3[4]).trim() : '';
+            const hd = r3[8] !== undefined ? String(r3[8]).trim() : '';
+
+            trucks.push({
+              id: foundTruck,
+              tr: trans,
+              ch: chof,
+              rm: ramp,
+              hp: hp,
+              hd: hd,
+              ob: obs
+            });
+
+            // Buscar cabecera 'DT'
+            let j = i + 1;
+            while (j < n && String((rows[j] || {})[0] || '').trim() !== 'DT') {
+              j++;
+            }
+
+            if (j < n) {
+              j++;
+              let lastPv = '';
+              let lastPais = '';
+              while (j < n) {
+                const cur = rows[j] || {};
+                let isNextTruck = false;
+                for (let c = 0; c <= 7; c++) {
+                  const v = cur[c] !== undefined ? String(cur[c]).trim() : '';
+                  if (/^Camión\s*N/i.test(v)) {
+                    isNextTruck = true;
+                    break;
+                  }
+                }
+                if (isNextTruck) break;
+
+                const rawPv = cleanIdStr(cur[1]);
+                if (rawPv) lastPv = rawPv;
+                const rawPais = cur[3] !== undefined ? String(cur[3]).trim() : '';
+                if (rawPais) lastPais = rawPais;
+
+                const po = cleanIdStr(cur[5]);
+                const cantRaw = cur[9];
+                const cant = typeof cantRaw === 'number' ? cantRaw : parseFloat(String(cantRaw || '').replace(',', '.'));
+
+                if (po && !Number.isNaN(cant) && cant > 0) {
+                  items.push({
+                    t: foundTruck,
+                    pv: lastPv,
+                    pais: lastPais,
+                    d: cur[4] !== undefined ? String(cur[4]).trim() : '',
+                    po: po,
+                    tr: cur[6] !== undefined ? String(cur[6]).trim() : '',
+                    ca: cur[7] !== undefined ? String(cur[7]).trim() : '',
+                    cj: cleanIdStr(cur[8]),
+                    q: Math.round(cant),
+                    cl: cur[10] !== undefined ? String(cur[10]).trim() : ''
+                  });
+                }
+                j++;
+              }
+              i = j;
+              continue;
+            }
+          }
+          i++;
+        }
+
+        if (trucks.length === 0 || items.length === 0) {
+          throw new Error(`No se detectaron bloques de camiones válidos en "${fileName}".`);
+        }
+
+        return {
+          kind: 'instructivo',
+          fileName,
+          trucks,
+          items
+        };
+      }
+
+      // =========================================================================
+      // 5. PARSEO DE STOCK ONLINE FCO (FILTRO ESTRICTO SOLO STOCK AMSA)
+      // =========================================================================
+      function parseStockXml(sheetXml, sharedStrings, fileName) {
+        // Leer primero la cabecera
+        const headerRows = parseWorksheetRowsStreaming(sheetXml.slice(0, 25000), sharedStrings, null);
+        if (headerRows.length === 0) {
+          throw new Error(`El archivo "${fileName}" está vacío.`);
+        }
+        const hdr = headerRows[0];
+        const colIdxByName = {};
+        Object.keys(hdr).forEach(k => {
+          const idx = parseInt(k, 10);
+          const name = String(hdr[idx] || '').trim().toLowerCase();
+          colIdxByName[name] = idx;
+        });
+
+        const reqCols = {
+          dest: colIdxByName['destinatario'],
+          prop: colIdxByName['propietario'],
+          espec: colIdxByName['otras espec'],
+          pres: colIdxByName['pres indiv'],
+          caja: colIdxByName['caja master'],
+          bodega: colIdxByName['bodega'],
+          kilos: colIdxByName['kilos'],
+          lote: colIdxByName['lote number'],
+          planta: colIdxByName['planta primaria'],
+          calibre: colIdxByName['calibre'],
+          centro: colIdxByName['centro'],
+          dscBodega: colIdxByName['dsc bodega'],
+          obsLote: colIdxByName['observaciones lote'],
+          pallet: colIdxByName['pallet']
+        };
+
+        if (reqCols.lote === undefined || reqCols.bodega === undefined) {
+          throw new Error(`Faltan columnas clave (Lote Number / Bodega) en "${fileName}".`);
+        }
+
+        const targetSet = new Set(Object.values(reqCols).filter(v => v !== undefined));
+        const allRows = parseWorksheetRowsStreaming(sheetXml, sharedStrings, targetSet);
+
+        let totalRows = 0;
+        let amsaBoxes = 0;
+        let excludedSfBoxes = 0;
+        const groups = {};
+
+        for (let r = 1; r < allRows.length; r++) {
+          const row = allRows[r];
+          const lote = cleanIdStr(row[reqCols.lote]);
+          if (!lote) continue;
+          totalRows++;
+
+          const dscBod = String(row[reqCols.dscBodega] || '').toUpperCase();
+          const bod = String(row[reqCols.bodega] || '').toUpperCase().trim();
+          const prop = String(row[reqCols.prop] || '').toUpperCase();
+          const planta = String(row[reqCols.planta] || '').toUpperCase();
+          const centro = String(row[reqCols.centro] || '').toUpperCase();
+          const obsLote = String(row[reqCols.obsLote] || '').toUpperCase();
+
+          // Filtro estricto Solo Stock AMSA (excluir Sea Flavor / SeaFlavors / SALMEXSFLA / PRF / PDF)
+          const sfRegex = /SEA\s*FLAVOR|SEAFLAVOR|SALMEXSFLA/;
+          const hasSeaFlavor =
+            sfRegex.test(dscBod) ||
+            sfRegex.test(bod) ||
+            sfRegex.test(prop) ||
+            sfRegex.test(planta) ||
+            sfRegex.test(centro) ||
+            sfRegex.test(obsLote) ||
+            bod === 'PRF' ||
+            bod === 'PDF';
+
+          const isAmsa = dscBod ? dscBod.includes('AMSA') : ['PCD', 'PCR', 'A09'].includes(bod);
+
+          if (!isAmsa || hasSeaFlavor) {
+            excludedSfBoxes++;
+            continue;
+          }
+
+          amsaBoxes++;
+          const kt = normTrim(row[reqCols.espec]);
+          const kp = normPresStock(row[reqCols.pres]);
+          const kc = normCal(row[reqCols.calibre]);
+          const kj = normCaja(row[reqCols.caja]);
+          const key = `${lote}|${kt}|${kp}|${kc}|${kj}`;
+
+          if (!groups[key]) {
+            groups[key] = {
+              lote,
+              kt,
+              kp,
+              kc,
+              kj,
+              e: 0,
+              pcd: 0,
+              pcr: 0,
+              oth: 0,
+              pallets: new Set(),
+              kg: 0,
+              dest: String(row[reqCols.dest] || '').trim(),
+              bodegas: new Set()
+            };
+          }
+          const g = groups[key];
+          g.e++;
+          if (bod === 'PCD') g.pcd++;
+          else if (bod === 'PCR') g.pcr++;
+          else g.oth++;
+
+          const pal = cleanIdStr(row[reqCols.pallet]);
+          if (pal) g.pallets.add(pal);
+          if (bod) g.bodegas.add(bod);
+          const kgVal = typeof row[reqCols.kilos] === 'number' ? row[reqCols.kilos] : parseFloat(String(row[reqCols.kilos] || '0'));
+          if (!Number.isNaN(kgVal)) g.kg += kgVal;
+        }
+
+        const stockAgg = Object.values(groups).map(g => ({
+          lote: g.lote,
+          kt: g.kt,
+          kp: g.kp,
+          kc: g.kc,
+          kj: g.kj,
+          e: g.e,
+          pcd: g.pcd,
+          pcr: g.pcr,
+          oth: g.oth,
+          pal: g.pallets.size,
+          kg: Math.round(g.kg * 10) / 10,
+          dest: g.dest,
+          bod: Array.from(g.bodegas).sort().join(', ')
+        }));
+
+        return {
+          kind: 'stock',
+          fileName,
+          totalRows,
+          amsaBoxes,
+          excludedSfBoxes,
+          stockAgg
+        };
+      }
+
+      // =========================================================================
+      // 6. ESTADO DE APLICACIÓN Y MOTOR DE CRUCE SIN DOBLE CONTEO
+      // =========================================================================
+      function createSampleState() {
+        return {
+          meta: { ...SAMPLE_META },
+          trucks: SAMPLE_TRUCKS.map(t => ({ ...t })),
+          items: SAMPLE_ITEMS.map(x => ({ ...x })),
+          stock: SAMPLE_STOCK.map(s => ({ ...s })),
+          truckPriority: SAMPLE_TRUCKS.map(t => t.id),
+          dispatchedTrucks: [],
+          logs: [
+            {
+              time: '12:20:00',
+              type: 'Corte Base v1.2',
+              file: `${SAMPLE_META.instFile} + ${SAMPLE_META.stockFile}`,
+              detail: `9 camiones · 78 líneas · ${fmtInt(SAMPLE_META.amsaBoxes)} cj AMSA (${fmtInt(SAMPLE_META.excludedSfBoxes)} cj Sea Flavors excluidas)`
+            }
+          ],
+          updatedAt: `11-12-2026 12:20 (${APP_VERSION})`
+        };
+      }
+
+      function createEmptyState() {
+        return {
+          meta: {
+            instFile: '',
+            instTime: '',
+            stockFile: '',
+            stockTime: '',
+            amsaBoxes: 0,
+            excludedSfBoxes: 0
+          },
+          trucks: [],
+          items: [],
+          stock: [],
+          truckPriority: [],
+          dispatchedTrucks: [],
+          logs: [],
+          updatedAt: '—'
+        };
+      }
+
+      let state = loadStateSafe() || createSampleState();
+      if (!Array.isArray(state.dispatchedTrucks)) state.dispatchedTrucks = [];
+      let activeTab = 'trucks';
+      let expandedTrucks = new Set(['Camión N°1', 'Camión N°2']);
+      let highlightedTruck = null;
+      let lastComputed = null;
+
+      function isTruckDispatched(truckId) {
+        return Array.isArray(state.dispatchedTrucks) && state.dispatchedTrucks.includes(truckId);
+      }
+
+      function toggleTruckDispatched(truckId) {
+        if (!Array.isArray(state.dispatchedTrucks)) state.dispatchedTrucks = [];
+        const idx = state.dispatchedTrucks.indexOf(truckId);
+        let nowDispatched = false;
+        if (idx >= 0) {
+          state.dispatchedTrucks.splice(idx, 1);
+          nowDispatched = false;
+        } else {
+          state.dispatchedTrucks.push(truckId);
+          nowDispatched = true;
+        }
+        state.logs.unshift({
+          time: nowTimeStr(),
+          type: nowDispatched ? 'Camión Despachado' : 'Reactivado en Andén',
+          file: truckId,
+          detail: nowDispatched
+            ? `${truckId} marcado como despachado y excluido de sugerencias de carga.`
+            : `${truckId} reincorporado a sugerencias y pendientes activos.`
+        });
+        saveStateSafe(state);
+        renderAll();
+        showToast(
+          nowDispatched ? `${truckId} despachado` : `${truckId} reactivado`,
+          nowDispatched
+            ? 'Excluido del TOP 4 de sugerencias y de los pendientes activos.'
+            : 'Nuevamente visible en sugerencias y pendientes.',
+          nowDispatched ? 'ok' : 'warn'
+        );
+      }
+
+      function computeCrossData() {
+        if (!state.trucks.length || !state.items.length) {
+          return null;
+        }
+
+        // Asegurar lista de prioridad sincronizada
+        const allTruckIds = state.trucks.map(t => t.id);
+        const validPrio = (state.truckPriority || []).filter(id => allTruckIds.includes(id));
+        allTruckIds.forEach(id => {
+          if (!validPrio.includes(id)) validPrio.push(id);
+        });
+        state.truckPriority = validPrio;
+
+        const prioRank = {};
+        validPrio.forEach((id, idx) => {
+          prioRank[id] = idx;
+        });
+
+        // Clonar pool de stock AMSA disponible para reparto sin doble conteo
+        const pool = state.stock.map((s, idx) => ({
+          ...s,
+          _idx: idx,
+          remPcd: s.pcd || 0,
+          remPcr: s.pcr || 0,
+          remOth: s.oth || 0,
+          usedBy: {}
+        }));
+
+        // Indexar POs compartidas entre camiones en el instructivo
+        const poTruckStats = {};
+        state.items.forEach(it => {
+          const po = it.po;
+          if (!poTruckStats[po]) {
+            poTruckStats[po] = { po, trucks: {}, totalInst: 0 };
+          }
+          poTruckStats[po].totalInst += it.q;
+          if (!poTruckStats[po].trucks[it.t]) {
+            poTruckStats[po].trucks[it.t] = { inst: 0, asig: 0 };
+          }
+          poTruckStats[po].trucks[it.t].inst += it.q;
+        });
+
+        // Ordenar líneas según prioridad de camión para asignar stock compartido
+        const indexedItems = state.items.map((it, origIdx) => ({
+          ...it,
+          origIdx,
+          kt: normTrim(it.tr),
+          kp: normPresInst(it.tr),
+          kc: normCal(it.ca),
+          kj: normCaja(it.cj)
+        }));
+
+        const allocOrder = [...indexedItems].sort((a, b) => {
+          const ra = prioRank[a.t] !== undefined ? prioRank[a.t] : 999;
+          const rb = prioRank[b.t] !== undefined ? prioRank[b.t] : 999;
+          if (ra !== rb) return ra - rb;
+          return a.origIdx - b.origIdx;
+        });
+
+        const allocatedMap = new Map();
+
+        allocOrder.forEach(line => {
+          let need = line.q;
+          let asigPcd = 0;
+          let asigPcr = 0;
+          let asigOth = 0;
+          let matchBy = '-';
+          const matchedBodegas = new Set();
+
+          // Buscar por PO primero, y si no hay lotes con ese PO, buscar por PV
+          let candidates = pool.filter(s => s.lote === line.po);
+          if (candidates.length > 0) {
+            matchBy = 'PO';
+          } else if (line.pv) {
+            candidates = pool.filter(s => s.lote === line.pv);
+            if (candidates.length > 0) matchBy = 'PV';
+          }
+
+          // Filtrar por Trim, Calibre y Presentación (IVP/BULK si aplica)
+          let exact = candidates.filter(
+            s =>
+              s.kt === line.kt &&
+              s.kc === line.kc &&
+              s.kj === line.kj &&
+              (!line.kp || s.kp === line.kp)
+          );
+
+          if (exact.length === 0) {
+            // Respaldo flexible en tamaño de caja (ej. HON 5-6 kgs instruido en 55 vs stock CP 75 LBS)
+            exact = candidates.filter(
+              s => s.kt === line.kt && s.kc === line.kc && (!line.kp || s.kp === line.kp)
+            );
+          }
+
+          // Priorizar toma desde PCD -> PCR -> A09 (oth)
+          exact.forEach(s => {
+            if (need <= 0) return;
+            const takePcd = Math.min(need, s.remPcd);
+            if (takePcd > 0) {
+              s.remPcd -= takePcd;
+              asigPcd += takePcd;
+              need -= takePcd;
+              s.usedBy[line.t] = (s.usedBy[line.t] || 0) + takePcd;
+              matchedBodegas.add('PCD');
+            }
+          });
+
+          exact.forEach(s => {
+            if (need <= 0) return;
+            const takePcr = Math.min(need, s.remPcr);
+            if (takePcr > 0) {
+              s.remPcr -= takePcr;
+              asigPcr += takePcr;
+              need -= takePcr;
+              s.usedBy[line.t] = (s.usedBy[line.t] || 0) + takePcr;
+              matchedBodegas.add('PCR');
+            }
+          });
+
+          exact.forEach(s => {
+            if (need <= 0) return;
+            const takeOth = Math.min(need, s.remOth);
+            if (takeOth > 0) {
+              s.remOth -= takeOth;
+              asigOth += takeOth;
+              need -= takeOth;
+              s.usedBy[line.t] = (s.usedBy[line.t] || 0) + takeOth;
+              if (s.bod) matchedBodegas.add(s.bod);
+            }
+          });
+
+          const asig = asigPcd + asigPcr + asigOth;
+          const falt = Math.max(0, line.q - asig);
+          if (poTruckStats[line.po] && poTruckStats[line.po].trucks[line.t]) {
+            poTruckStats[line.po].trucks[line.t].asig += asig;
+          }
+
+          allocatedMap.set(line.origIdx, {
+            ...line,
+            matchBy: asig > 0 ? matchBy : '-',
+            asig,
+            asigPcd,
+            asigPcr,
+            asigOth,
+            falt,
+            ok: line.q > 0 && falt === 0,
+            bodegasStr: Array.from(matchedBodegas).join(', ') || '—'
+          });
+        });
+
+        // Restaurar orden original de líneas y añadir nota cruzada de PO compartida
+        const totalStockByPo = {};
+        pool.forEach(s => {
+          totalStockByPo[s.lote] = (totalStockByPo[s.lote] || 0) + s.e;
+        });
+
+        const enrichedLines = indexedItems.map(it => {
+          const line = allocatedMap.get(it.origIdx);
+          const poInfo = poTruckStats[line.po];
+          const otherTrucks = poInfo
+            ? Object.keys(poInfo.trucks).filter(tid => tid !== line.t)
+            : [];
+
+          let sharedNote = '';
+          if (otherTrucks.length > 0) {
+            const otherInst = otherTrucks.reduce((acc, tid) => acc + poInfo.trucks[tid].inst, 0);
+            const otherAsig = otherTrucks.reduce((acc, tid) => acc + poInfo.trucks[tid].asig, 0);
+            const totalPoStock = totalStockByPo[line.po] || 0;
+            const remStockPo = Math.max(0, totalPoStock - poInfo.trucks[line.t].asig);
+            sharedNote = `PO ${line.po} compartida con ${otherTrucks.join(', ')}: ${fmtInt(otherInst)} cj instruidas adicionales (${fmtInt(otherAsig)} cj asignadas / ${fmtInt(remStockPo)} cj remanentes en stock AMSA).`;
+          }
+
+          return {
+            ...line,
+            isSharedPo: otherTrucks.length > 0,
+            otherTrucks,
+            sharedNote
+          };
+        });
+
+        // Consolidar métricas por camión
+        const truckMetaMap = {};
+        state.trucks.forEach(t => {
+          truckMetaMap[t.id] = t;
+        });
+
+        const trucksSummary = state.trucks.map(t => {
+          const lines = enrichedLines.filter(l => l.t === t.id);
+          const inst = lines.reduce((a, l) => a + l.q, 0);
+          const asig = lines.reduce((a, l) => a + l.asig, 0);
+          const pcd = lines.reduce((a, l) => a + l.asigPcd, 0);
+          const pcr = lines.reduce((a, l) => a + l.asigPcr, 0);
+          const oth = lines.reduce((a, l) => a + l.asigOth, 0);
+          const falt = lines.reduce((a, l) => a + l.falt, 0);
+          const okLines = lines.filter(l => l.ok).length;
+          const totalLines = lines.length;
+          const pct = inst > 0 ? Math.round((asig / inst) * 1000) / 10 : 0;
+          const sharedPos = Array.from(new Set(lines.filter(l => l.isSharedPo).map(l => l.po)));
+          const pvList = Array.from(new Set(lines.map(l => l.pv).filter(Boolean)));
+          const dispatched = isTruckDispatched(t.id);
+
+          let statusCode = 'pending';
+          let statusLabel = `Pendiente / Baja carga · Faltan ${fmtInt(falt)} cj`;
+          let statusClass = 'st-pending';
+
+          if (dispatched) {
+            statusCode = 'dispatched';
+            statusLabel = `Despachado · ${fmtInt(asig)} / ${fmtInt(inst)} cj`;
+            statusClass = 'st-dispatched';
+          } else if (inst > 0 && falt === 0 && okLines === totalLines) {
+            statusCode = 'ready';
+            statusLabel = '100% Listo para Despacho';
+            statusClass = 'st-ready';
+          } else if (pct >= 90 && falt > 0) {
+            statusCode = 'closing';
+            statusLabel = `En cierre · Faltan ${fmtInt(falt)} cj`;
+            statusClass = 'st-closing';
+          } else if (pct >= 50 && falt > 0) {
+            statusCode = 'progress';
+            statusLabel = `En proceso · Faltan ${fmtInt(falt)} cj`;
+            statusClass = 'st-progress';
+          }
+
+          return {
+            ...t,
+            num: truckNumber(t.id),
+            lines,
+            inst,
+            asig,
+            pcd,
+            pcr,
+            oth,
+            falt,
+            pct,
+            okLines,
+            totalLines,
+            sharedPos,
+            pvList,
+            dispatched,
+            statusCode,
+            statusLabel,
+            statusClass,
+            pendingLines: lines.filter(l => l.falt > 0)
+          };
+        });
+
+        // Ranking TOP 4 Sugerencias de Carga en Andén (excluye camiones ya despachados)
+        const activeTrucksForSug = trucksSummary.filter(t => !t.dispatched);
+        const top4 = [...activeTrucksForSug]
+          .sort((a, b) => {
+            const aReady = a.statusCode === 'ready' ? 1 : 0;
+            const bReady = b.statusCode === 'ready' ? 1 : 0;
+            if (aReady !== bReady) return bReady - aReady;
+            if (b.pct !== a.pct) return b.pct - a.pct;
+            if (b.pcd !== a.pcd) return b.pcd - a.pcd;
+            return b.okLines - a.okLines;
+          })
+          .slice(0, 4);
+
+        // Consolidado por PO
+        const poMap = {};
+        enrichedLines.forEach(l => {
+          if (!poMap[l.po]) {
+            poMap[l.po] = {
+              po: l.po,
+              pvs: new Set(),
+              clientes: new Set(),
+              trucks: new Set(),
+              inst: 0,
+              asig: 0,
+              pcd: 0,
+              pcr: 0,
+              oth: 0,
+              falt: 0,
+              stockTotalAmsa: 0
+            };
+          }
+          const p = poMap[l.po];
+          if (l.pv) p.pvs.add(l.pv);
+          if (l.cl) p.clientes.add(l.cl);
+          p.trucks.add(l.t);
+          p.inst += l.q;
+          p.asig += l.asig;
+          p.pcd += l.asigPcd;
+          p.pcr += l.asigPcr;
+          p.oth += l.asigOth;
+          p.falt += l.falt;
+        });
+
+        Object.values(poMap).forEach(p => {
+          let tot = totalStockByPo[p.po] || 0;
+          if (tot === 0 && p.pvs.size > 0) {
+            p.pvs.forEach(pv => {
+              tot += totalStockByPo[pv] || 0;
+            });
+          }
+          p.stockTotalAmsa = tot;
+        });
+
+        const poList = Object.values(poMap).sort((a, b) => a.po.localeCompare(b.po));
+
+        // Auditoría de Stock AMSA sin Match o Remanente
+        const unmatchedStock = pool
+          .map(s => {
+            const rem = s.remPcd + s.remPcr + s.remOth;
+            return {
+              ...s,
+              rem,
+              usedTotal: s.e - rem
+            };
+          })
+          .filter(s => s.rem > 0)
+          .sort((a, b) => b.rem - a.rem);
+
+        // KPIs globales (activos vs despachados)
+        const dispatchedTrucksList = trucksSummary.filter(t => t.dispatched);
+        const dispatchedBoxes = dispatchedTrucksList.reduce((a, t) => a + t.inst, 0);
+        const activeInst = activeTrucksForSug.reduce((a, t) => a + t.inst, 0);
+        const activeAsig = activeTrucksForSug.reduce((a, t) => a + t.asig, 0);
+        const activePcd = activeTrucksForSug.reduce((a, t) => a + t.pcd, 0);
+        const activePcr = activeTrucksForSug.reduce((a, t) => a + t.pcr + t.oth, 0);
+        const activeFalt = activeTrucksForSug.reduce((a, t) => a + t.falt, 0);
+
+        const totalInst = enrichedLines.reduce((a, l) => a + l.q, 0);
+        const totalAsig = enrichedLines.reduce((a, l) => a + l.asig, 0);
+        const totalPcd = enrichedLines.reduce((a, l) => a + l.asigPcd, 0);
+        const totalPcr = enrichedLines.reduce((a, l) => a + l.asigPcr + l.asigOth, 0);
+        const totalFalt = enrichedLines.reduce((a, l) => a + l.falt, 0);
+        const globalPct = activeInst > 0 ? Math.round((activeAsig / activeInst) * 1000) / 10 : (totalInst > 0 ? 100 : 0);
+        const readyTrucksCount = activeTrucksForSug.filter(t => t.statusCode === 'ready').length;
+        const closingTrucksCount = activeTrucksForSug.filter(t => t.statusCode === 'closing').length;
+
+        return {
+          trucksSummary,
+          activeTrucksForSug,
+          dispatchedTrucksList,
+          dispatchedBoxes,
+          activeInst,
+          activeAsig,
+          activePcd,
+          activePcr,
+          activeFalt,
+          enrichedLines,
+          top4,
+          poList,
+          unmatchedStock,
+          totalInst,
+          totalAsig,
+          totalPcd,
+          totalPcr,
+          totalFalt,
+          globalPct,
+          readyTrucksCount,
+          closingTrucksCount
+        };
+      }
+
+      // =========================================================================
+      // 7. RENDERIZADO DE COMPONENTES UI
+      // =========================================================================
+      function renderAll() {
+        lastComputed = computeCrossData();
+        renderStatusStrip();
+
+        const dashMain = document.getElementById('dashboard-content');
+        const emptyView = document.getElementById('empty-state-view');
+
+        if (!lastComputed) {
+          dashMain.style.display = 'none';
+          emptyView.style.display = 'block';
+          return;
+        }
+
+        dashMain.style.display = 'flex';
+        emptyView.style.display = 'none';
+
+        renderKpis(lastComputed);
+        renderTop4(lastComputed);
+        renderStackedChart(lastComputed);
+        renderTabsAndViews(lastComputed);
+      }
+
+      function renderStatusStrip() {
+        const bar = document.getElementById('active-files-bar');
+        const updText = document.getElementById('last-updated-text');
+        const dzInstLbl = document.getElementById('dz-inst-label');
+        const dzStockLbl = document.getElementById('dz-stock-label');
+
+        const m = state.meta || {};
+        updText.textContent = state.updatedAt || '—';
+
+        if (m.instFile) {
+          dzInstLbl.textContent = `Activo: ${m.instFile} (${state.trucks.length} camiones · ${state.items.length} líneas)`;
+        } else {
+          dzInstLbl.textContent = 'Arrastra aquí o haz clic para actualizar (soporta N cargas)';
+        }
+
+        if (m.stockFile) {
+          dzStockLbl.textContent = `Activo: ${m.stockFile} (${fmtInt(m.amsaBoxes)} cj AMSA válidas)`;
+        } else {
+          dzStockLbl.textContent = 'Arrastra aquí o haz clic para actualizar corte AMSA';
+        }
+
+        const pills = [];
+        if (m.instFile) {
+          pills.push(`<span class="pill"><span class="dot"></span>Instructivo: <strong>${escapeHtml(m.instFile)}</strong></span>`);
+        } else {
+          pills.push(`<span class="pill">Instructivo: <strong>Sin cargar</strong></span>`);
+        }
+
+        if (m.stockFile) {
+          pills.push(`<span class="pill"><span class="dot"></span>Stock Online: <strong>${escapeHtml(m.stockFile)}</strong></span>`);
+          pills.push(
+            `<span class="pill pill-amsa">Solo Stock AMSA: <strong>${fmtInt(m.amsaBoxes)} cj</strong>` +
+              (m.excludedSfBoxes > 0 ? ` · Sea Flavors excluido: ${fmtInt(m.excludedSfBoxes)} cj` : '') +
+              `</span>`
+          );
+        } else {
+          pills.push(`<span class="pill">Stock Online: <strong>Sin cargar</strong></span>`);
+        }
+
+        bar.innerHTML = pills.join('');
+      }
+
+      function renderKpis(data) {
+        const grid = document.getElementById('kpi-grid');
+        const dispNote = data.dispatchedTrucksList.length > 0
+          ? `<span class="c-emerald">+${fmtInt(data.dispatchedBoxes)} cj ya despachadas (${data.dispatchedTrucksList.length} cam.)</span>`
+          : `<span>${data.trucksSummary.length} camiones en instructivo</span>`;
+        grid.innerHTML = `
+          <div class="kpi-card" style="--accent: var(--cyan);">
+            <div class="kpi-label">Cajas Instruidas Activas</div>
+            <div class="kpi-value">${fmtInt(data.activeInst)} <span style="font-size:14px;font-weight:600;color:var(--text-secondary);">cj</span></div>
+            <div class="kpi-foot">${dispNote} · Total turno: ${fmtInt(data.totalInst)} cj</div>
+          </div>
+
+          <div class="kpi-card" style="--accent: var(--emerald);">
+            <div class="kpi-label">Empacado Asignado (Activos)</div>
+            <div class="kpi-value c-emerald">${fmtInt(data.activeAsig)} <span style="font-size:15px;font-weight:800;">(${fmtPct(data.globalPct)})</span></div>
+            <div class="kpi-foot">
+              <span class="c-emerald">PCD: ${fmtInt(data.activePcd)} cj</span> ·
+              <span class="c-sky">PCR/A09: ${fmtInt(data.activePcr)} cj</span>
+            </div>
+          </div>
+
+          <div class="kpi-card" style="--accent: var(--rose);">
+            <div class="kpi-label">Pendiente por Empacar (Activos)</div>
+            <div class="kpi-value c-rose">${fmtInt(data.activeFalt)} <span style="font-size:14px;font-weight:600;color:var(--text-secondary);">cj</span></div>
+            <div class="kpi-foot">Sin doble conteo · Stock AMSA remanente: ${fmtInt(data.unmatchedStock.reduce((a, s) => a + s.rem, 0))} cj</div>
+          </div>
+
+          <div class="kpi-card" style="--accent: var(--amber);">
+            <div class="kpi-label">Estado Operativo Flota</div>
+            <div class="kpi-value">${data.dispatchedTrucksList.length} <span style="font-size:15px;font-weight:700;color:#5eead4;">despachados</span></div>
+            <div class="kpi-foot">
+              <span class="c-emerald">${data.readyTrucksCount} listos (100%)</span> ·
+              <span class="c-amber">${data.closingTrucksCount} en cierre (≥90%)</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTop4(data) {
+        const container = document.getElementById('top4-grid');
+        if (!data.top4 || data.top4.length === 0) {
+          container.innerHTML = `<div class="empty-box" style="grid-column: 1 / -1; padding: 24px;"><div class="empty-title">Todos los camiones han sido marcados como despachados</div><div class="empty-desc">No quedan camiones pendientes en andén. Si necesitas reincorporar alguno, desmarca su casilla en la tabla resumen.</div></div>`;
+          return;
+        }
+        container.innerHTML = data.top4
+          .map((t, idx) => {
+            const rank = idx + 1;
+            const cardCls = t.statusCode === 'ready' ? 'ready' : t.statusCode === 'closing' ? 'closing' : '';
+            const rankBadgeCls = rank === 1 ? 'badge-rank-1' : 'badge-rank';
+            const pcdPct = t.inst > 0 ? Math.min(100, (t.pcd / t.inst) * 100) : 0;
+            const pcrPct = t.inst > 0 ? Math.min(100 - pcdPct, ((t.pcr + t.oth) / t.inst) * 100) : 0;
+            const hasPvMatch = t.lines.some(l => l.matchBy === 'PV');
+
+            let pendHtml = '';
+            if (t.pendingLines.length > 0) {
+              const topPend = t.pendingLines.slice(0, 3).map(
+                pl =>
+                  `<div>• PO <span class="mono">${escapeHtml(pl.po)}</span> (${escapeHtml(pl.tr)} ${escapeHtml(pl.ca)}): faltan <strong>${fmtInt(pl.falt)} cj</strong></div>`
+              );
+              if (t.pendingLines.length > 3) {
+                topPend.push(`<div style="color:var(--text-muted);">+ ${t.pendingLines.length - 3} líneas pendientes más...</div>`);
+              }
+              pendHtml = `<div class="pending-list-mini">${topPend.join('')}</div>`;
+            }
+
+            return `
+              <article class="sug-card ${cardCls}" data-jump-truck="${escapeHtml(t.id)}">
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="sug-top">
+                    <div class="badges-row">
+                      <span class="badge ${rankBadgeCls}">PRIORIDAD #${rank}</span>
+                      ${t.sharedPos.length > 0 ? `<span class="badge badge-shared">PO Compartida</span>` : ''}
+                      ${hasPvMatch ? `<span class="badge badge-pv">Match PV</span>` : ''}
+                    </div>
+                    <div class="sug-pct">${fmtPct(t.pct)}</div>
+                  </div>
+
+                  <div class="sug-truck-row">
+                    <div class="sug-truck-name">${escapeHtml(t.id)}</div>
+                    <div class="sug-carrier">${escapeHtml(t.tr || 'Sin transp.')}</div>
+                  </div>
+                  <div class="sug-meta-line">${escapeHtml(t.ch || 'Chofer pendiente')} ${t.rm ? '· ' + escapeHtml(t.rm) : ''}</div>
+
+                  <div class="prog-track">
+                    <div class="prog-fill-pcd" style="width:${pcdPct.toFixed(1)}%"></div>
+                    <div class="prog-fill-pcr" style="width:${pcrPct.toFixed(1)}%"></div>
+                  </div>
+
+                  <div class="status-banner ${t.statusClass}">${escapeHtml(t.statusLabel)}</div>
+                  ${pendHtml}
+                </div>
+
+                <div class="mini-metrics">
+                  <div>
+                    <div class="mini-lbl">PCD Listo</div>
+                    <div class="mini-val c-emerald">${fmtInt(t.pcd)} cj</div>
+                  </div>
+                  <div>
+                    <div class="mini-lbl">PCR / A09</div>
+                    <div class="mini-val c-sky">${fmtInt(t.pcr + t.oth)} cj</div>
+                  </div>
+                  <div>
+                    <div class="mini-lbl">Líneas OK</div>
+                    <div class="mini-val">${t.okLines}/${t.totalLines}</div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function renderStackedChart(data) {
+        const container = document.getElementById('stacked-chart');
+        const activeList = data.activeTrucksForSug || [];
+        if (activeList.length === 0) {
+          container.innerHTML = `<div style="padding:14px;text-align:center;color:var(--text-secondary);font-size:12.5px;">Todos los camiones del instructivo figuran como despachados.</div>`;
+          return;
+        }
+        container.innerHTML = activeList
+          .map(t => {
+            const pcdPct = t.inst > 0 ? (t.pcd / t.inst) * 100 : 0;
+            const pcrPct = t.inst > 0 ? ((t.pcr + t.oth) / t.inst) * 100 : 0;
+            const missPct = Math.max(0, 100 - pcdPct - pcrPct);
+
+            return `
+              <div class="chart-row" data-jump-truck="${escapeHtml(t.id)}">
+                <div class="chart-truck-lbl">
+                  <span>${escapeHtml(t.id)}</span>
+                  <span style="font-size:11px;color:var(--text-secondary);font-weight:500;">(${fmtPct(t.pct)})</span>
+                </div>
+                <div class="bar-track" title="${escapeHtml(t.id)}: PCD ${fmtInt(t.pcd)} cj | PCR ${fmtInt(t.pcr + t.oth)} cj | Faltan ${fmtInt(t.falt)} cj">
+                  ${pcdPct > 0 ? `<div class="bar-seg bar-pcd" style="width:${pcdPct.toFixed(1)}%">${pcdPct >= 9 ? fmtInt(t.pcd) : ''}</div>` : ''}
+                  ${pcrPct > 0 ? `<div class="bar-seg bar-pcr" style="width:${pcrPct.toFixed(1)}%">${pcrPct >= 9 ? fmtInt(t.pcr + t.oth) : ''}</div>` : ''}
+                  ${missPct > 0 ? `<div class="bar-seg bar-miss" style="width:${missPct.toFixed(1)}%">${missPct >= 11 ? fmtInt(t.falt) : ''}</div>` : ''}
+                </div>
+                <div class="chart-nums">
+                  <span class="c-emerald">${fmtInt(t.asig)}</span> / ${fmtInt(t.inst)} cj
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderTabsAndViews(data) {
+        document.getElementById('cnt-tab-trucks').textContent = data.trucksSummary.length;
+        document.getElementById('cnt-tab-pos').textContent = data.poList.length;
+        document.getElementById('cnt-tab-audit').textContent = data.unmatchedStock.length;
+        document.getElementById('cnt-tab-log').textContent = state.logs.length;
+
+        document.querySelectorAll('#tabs-nav .tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === activeTab);
+        });
+
+        document.getElementById('view-trucks').style.display = activeTab === 'trucks' ? 'flex' : 'none';
+        document.getElementById('view-pos').style.display = activeTab === 'pos' ? 'block' : 'none';
+        document.getElementById('view-audit').style.display = activeTab === 'audit' ? 'block' : 'none';
+        document.getElementById('view-log').style.display = activeTab === 'log' ? 'block' : 'none';
+
+        const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+        const stFilter = document.getElementById('status-filter').value;
+
+        renderTrucksSummaryTable(data, q, stFilter);
+        renderTrucksAccordions(data, q, stFilter);
+        renderPoConsolidated(data, q, stFilter);
+        renderAuditStock(data, q);
+        renderUploadLog();
+      }
+
+      function truckMatchesFilters(t, q, stFilter) {
+        if (stFilter === 'active_only' && t.dispatched) return false;
+        if (stFilter === 'dispatched' && !t.dispatched) return false;
+        if (stFilter === 'ready_closing' && (t.dispatched || (t.statusCode !== 'ready' && t.statusCode !== 'closing'))) return false;
+        if (stFilter === 'missing' && (t.dispatched || t.falt === 0)) return false;
+
+        if (!q) return true;
+        const headHay = `${t.id} ${t.tr} ${t.ch} ${t.rm} ${t.ob}`.toLowerCase();
+        if (headHay.includes(q)) return true;
+        return t.lines.some(l =>
+          `${l.po} ${l.pv} ${l.cl} ${l.tr} ${l.ca} ${l.d}`.toLowerCase().includes(q)
+        );
+      }
+
+      function renderTrucksSummaryTable(data, q, stFilter) {
+        const wrap = document.getElementById('trucks-summary-table');
+        const filtered = data.trucksSummary.filter(t => truckMatchesFilters(t, q, stFilter));
+
+        if (filtered.length === 0) {
+          wrap.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-secondary);">No hay camiones que coincidan con el filtro aplicado.</div>`;
+          return;
+        }
+
+        const rowsHtml = filtered
+          .map(t => {
+            return `
+              <tr class="${t.dispatched ? 'row-dispatched' : ''}">
+                <td style="text-align:center;" data-stop-jump="1">
+                  <label class="dispatch-check-wrap ${t.dispatched ? 'checked' : ''}" title="Marcar camión como despachado para excluirlo de sugerencias">
+                    <input type="checkbox" class="chk-dispatch" data-toggle-dispatch="${escapeHtml(t.id)}" ${t.dispatched ? 'checked' : ''} />
+                    <span>${t.dispatched ? 'Listo' : 'Check'}</span>
+                  </label>
+                </td>
+                <td style="cursor:pointer;" data-jump-truck="${escapeHtml(t.id)}">
+                  <strong style="color:#fff;">${escapeHtml(t.id)}</strong>
+                  ${t.dispatched ? `<span class="badge badge-dispatched" style="margin-left:5px;">Despachado</span>` : ''}
+                  ${t.sharedPos.length > 0 ? `<span class="badge badge-shared" style="margin-left:5px;">PO Comp.</span>` : ''}
+                </td>
+                <td>${escapeHtml(t.tr || '—')}</td>
+                <td>${escapeHtml(t.ch || '—')} <span style="color:var(--text-muted);font-size:11px;">${escapeHtml(t.rm || '')}</span></td>
+                <td class="num">${fmtInt(t.inst)}</td>
+                <td class="num c-emerald"><strong>${fmtInt(t.pcd)}</strong></td>
+                <td class="num c-sky"><strong>${fmtInt(t.pcr + t.oth)}</strong></td>
+                <td class="num"><strong>${fmtInt(t.asig)}</strong></td>
+                <td class="num c-rose"><strong>${fmtInt(t.falt)}</strong></td>
+                <td class="num"><strong>${fmtPct(t.pct)}</strong></td>
+                <td class="num">${t.okLines}/${t.totalLines}</td>
+                <td><span class="status-banner ${t.statusClass}" style="padding:3px 8px;display:inline-block;">${escapeHtml(t.statusLabel)}</span></td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th style="text-align:center;">Despachado</th>
+                <th>Camión</th>
+                <th>Transporte</th>
+                <th>Chofer / Rampla</th>
+                <th class="num">Instruido</th>
+                <th class="num">PCD</th>
+                <th class="num">PCR/A09</th>
+                <th class="num">Empacado</th>
+                <th class="num">Faltan</th>
+                <th class="num">% Avance</th>
+                <th class="num">Líneas OK</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+      }
+
+      function renderTrucksAccordions(data, q, stFilter) {
+        const container = document.getElementById('trucks-accordions');
+        const filtered = data.trucksSummary.filter(t => truckMatchesFilters(t, q, stFilter));
+
+        container.innerHTML = filtered
+          .map(t => {
+            const isOpen = expandedTrucks.has(t.id) || Boolean(q);
+            const isHl = highlightedTruck === t.id;
+            const linesFiltered = t.lines.filter(l => {
+              if (stFilter === 'missing' && l.falt === 0) return false;
+              if (!q) return true;
+              const truckHeadMatch = `${t.id} ${t.tr} ${t.ch}`.toLowerCase().includes(q);
+              if (truckHeadMatch) return true;
+              return `${l.po} ${l.pv} ${l.cl} ${l.tr} ${l.ca} ${l.d}`.toLowerCase().includes(q);
+            });
+
+            const linesHtml = linesFiltered
+              .map(l => {
+                const linePct = l.q > 0 ? Math.round((l.asig / l.q) * 1000) / 10 : 0;
+                const stBadge = l.ok
+                  ? `<span class="badge badge-rank-1">100% OK</span>`
+                  : l.asig > 0
+                  ? `<span class="badge badge-shared">Parcial (${fmtPct(linePct)})</span>`
+                  : `<span class="badge" style="background:var(--rose-bg);color:#fda4af;border:1px solid var(--rose-border);">Sin stock</span>`;
+
+                const matchBadge =
+                  l.matchBy === 'PV'
+                    ? `<span class="badge badge-pv">PV ${escapeHtml(l.pv)}</span>`
+                    : l.matchBy === 'PO'
+                    ? `<span class="badge badge-rank">PO</span>`
+                    : `<span style="color:var(--text-muted);">—</span>`;
+
+                return `
+                  <tr>
+                    <td class="mono">${escapeHtml(l.pv || '—')}</td>
+                    <td class="mono"><strong>${escapeHtml(l.po)}</strong></td>
+                    <td>
+                      <div>${escapeHtml(l.cl)}</div>
+                      ${l.sharedNote ? `<div class="shared-note-box">⚠ ${escapeHtml(l.sharedNote)}</div>` : ''}
+                    </td>
+                    <td>${escapeHtml(l.d)}</td>
+                    <td>${escapeHtml(l.tr)}</td>
+                    <td>${escapeHtml(l.ca)}</td>
+                    <td class="num">${escapeHtml(l.cj)}</td>
+                    <td class="num"><strong>${fmtInt(l.q)}</strong></td>
+                    <td class="num c-emerald">${fmtInt(l.asigPcd)}</td>
+                    <td class="num c-sky">${fmtInt(l.asigPcr + l.asigOth)}</td>
+                    <td class="num"><strong>${fmtInt(l.asig)}</strong></td>
+                    <td class="num c-rose"><strong>${fmtInt(l.falt)}</strong></td>
+                    <td>${matchBadge}</td>
+                    <td>${stBadge}</td>
+                  </tr>
+                `;
+              })
+              .join('');
+
+            return `
+              <div class="acc-card ${isOpen ? 'open' : ''} ${isHl ? 'highlighted' : ''} ${t.dispatched ? 'dispatched' : ''}" id="acc-${escapeHtml(t.id)}">
+                <div class="acc-header" data-toggle-truck="${escapeHtml(t.id)}">
+                  <div class="acc-left">
+                    <span class="acc-chevron">▶</span>
+                    <strong style="font-size:15px;color:#fff;">${escapeHtml(t.id)}</strong>
+                    <span class="pill">${escapeHtml(t.tr || 'Sin transporte')}</span>
+                    ${t.ch ? `<span style="font-size:12px;color:var(--text-secondary);">${escapeHtml(t.ch)} (${escapeHtml(t.rm)})</span>` : ''}
+                    ${t.sharedPos.length > 0 ? `<span class="badge badge-shared">PO Compartida: ${escapeHtml(t.sharedPos.join(', '))}</span>` : ''}
+                  </div>
+                  <div class="acc-right">
+                    <label class="dispatch-check-wrap ${t.dispatched ? 'checked' : ''}" data-stop-toggle="1" title="Marcar camión como despachado">
+                      <input type="checkbox" class="chk-dispatch" data-toggle-dispatch="${escapeHtml(t.id)}" ${t.dispatched ? 'checked' : ''} />
+                      <span>${t.dispatched ? 'Despachado' : 'Marcar Despachado'}</span>
+                    </label>
+                    <span style="font-size:12.5px;font-weight:700;">
+                      <span class="c-emerald">${fmtInt(t.asig)}</span> / ${fmtInt(t.inst)} cj (${fmtPct(t.pct)})
+                    </span>
+                    <span class="status-banner ${t.statusClass}" style="padding:4px 9px;">${escapeHtml(t.statusLabel)}</span>
+                  </div>
+                </div>
+                <div class="acc-body">
+                  <div class="obs-strip">
+                    <span><strong>Observaciones:</strong> ${escapeHtml(t.ob || 'Sin observaciones')}</span>
+                    <span><strong>Bodegas AMSA asignadas:</strong> PCD ${fmtInt(t.pcd)} cj · PCR ${fmtInt(t.pcr)} cj${t.oth > 0 ? ` · A09 ${fmtInt(t.oth)} cj` : ''}</span>
+                  </div>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>PV</th>
+                          <th>PO</th>
+                          <th>Cliente / Trazabilidad PO Compartida</th>
+                          <th>Dest.</th>
+                          <th>Trim / Prod.</th>
+                          <th>Calibre</th>
+                          <th class="num">Caja</th>
+                          <th class="num">Instr.</th>
+                          <th class="num">PCD</th>
+                          <th class="num">PCR/A09</th>
+                          <th class="num">Emp.</th>
+                          <th class="num">Faltan</th>
+                          <th>Cruce</th>
+                          <th>Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody>${linesHtml}</tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderPoConsolidated(data, q, stFilter) {
+        const wrap = document.getElementById('po-consolidated-table');
+        const list = data.poList.filter(p => {
+          if (stFilter === 'missing' && p.falt === 0) return false;
+          if (!q) return true;
+          const hay = `${p.po} ${Array.from(p.pvs).join(' ')} ${Array.from(p.clientes).join(' ')} ${Array.from(p.trucks).join(' ')}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        const rowsHtml = list
+          .map(p => {
+            const pct = p.inst > 0 ? Math.round((p.asig / p.inst) * 1000) / 10 : 0;
+            const trucksArr = Array.from(p.trucks);
+            return `
+              <tr>
+                <td class="mono"><strong>${escapeHtml(p.po)}</strong></td>
+                <td class="mono">${escapeHtml(Array.from(p.pvs).join(', ') || '—')}</td>
+                <td>${escapeHtml(Array.from(p.clientes).join(' / '))}</td>
+                <td>
+                  ${trucksArr.map(tid => `<span class="pill" style="margin:1px;">${escapeHtml(tid)}</span>`).join(' ')}
+                  ${trucksArr.length > 1 ? `<span class="badge badge-shared" style="margin-left:4px;">Compartida</span>` : ''}
+                </td>
+                <td class="num"><strong>${fmtInt(p.inst)}</strong></td>
+                <td class="num c-emerald">${fmtInt(p.pcd)}</td>
+                <td class="num c-sky">${fmtInt(p.pcr + p.oth)}</td>
+                <td class="num"><strong>${fmtInt(p.asig)}</strong></td>
+                <td class="num c-rose"><strong>${fmtInt(p.falt)}</strong></td>
+                <td class="num"><strong>${fmtPct(pct)}</strong></td>
+                <td class="num">${fmtInt(p.stockTotalAmsa)}</td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>PO</th>
+                <th>PV(s)</th>
+                <th>Cliente</th>
+                <th>Camiones Asignados</th>
+                <th class="num">Instruido</th>
+                <th class="num">PCD</th>
+                <th class="num">PCR/A09</th>
+                <th class="num">Asignado</th>
+                <th class="num">Faltan</th>
+                <th class="num">% Avance</th>
+                <th class="num">Stock Total AMSA</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+      }
+
+      function renderAuditStock(data, q) {
+        const wrap = document.getElementById('audit-stock-table');
+        const list = data.unmatchedStock.filter(s => {
+          if (!q) return true;
+          return `${s.lote} ${s.dest} ${s.kt} ${s.kc} ${s.bod}`.toLowerCase().includes(q);
+        });
+
+        if (list.length === 0) {
+          wrap.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-secondary);">No hay inventario AMSA sin asignar para el filtro actual.</div>`;
+          return;
+        }
+
+        const rowsHtml = list
+          .map(s => {
+            return `
+              <tr>
+                <td class="mono"><strong>${escapeHtml(s.lote)}</strong></td>
+                <td>${escapeHtml(s.dest || '—')}</td>
+                <td>${escapeHtml(s.kt)}</td>
+                <td>${escapeHtml(s.kp)}</td>
+                <td>${escapeHtml(s.kc)}</td>
+                <td class="num">${escapeHtml(s.kj)}</td>
+                <td><span class="pill pill-amsa">${escapeHtml(s.bod || 'AMSA')}</span></td>
+                <td class="num">${fmtInt(s.pal)}</td>
+                <td class="num">${fmtInt(s.e)}</td>
+                <td class="num">${fmtInt(s.usedTotal)}</td>
+                <td class="num c-amber"><strong>${fmtInt(s.rem)}</strong></td>
+                <td class="num">${s.kg.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Lote / PO / PV</th>
+                <th>Destinatario</th>
+                <th>Trim / Espec.</th>
+                <th>Pres.</th>
+                <th>Calibre</th>
+                <th class="num">Caja</th>
+                <th>Bodega AMSA</th>
+                <th class="num">Pallets</th>
+                <th class="num">Total Cj</th>
+                <th class="num">Ya Asignadas</th>
+                <th class="num">Disponible / Sin Match</th>
+                <th class="num">Kilos</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+      }
+
+      function renderUploadLog() {
+        const wrap = document.getElementById('upload-log-table');
+        if (!state.logs || state.logs.length === 0) {
+          wrap.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-secondary);">Sin registros en bitácora.</div>`;
+          return;
+        }
+        const rowsHtml = state.logs
+          .map(
+            l => `
+            <tr>
+              <td class="mono">${escapeHtml(l.time)}</td>
+              <td><span class="badge badge-rank">${escapeHtml(l.type)}</span></td>
+              <td><strong>${escapeHtml(l.file)}</strong></td>
+              <td>${escapeHtml(l.detail)}</td>
+            </tr>
+          `
+          )
+          .join('');
+
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th>Evento</th>
+                <th>Archivo</th>
+                <th>Detalle del Corte</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+      }
+
+      function renderPriorityModal() {
+        const list = document.getElementById('prio-list');
+        if (!state.truckPriority || state.truckPriority.length === 0) {
+          list.innerHTML = `<div style="color:var(--text-secondary);">No hay camiones cargados.</div>`;
+          return;
+        }
+        const truckMap = {};
+        state.trucks.forEach(t => {
+          truckMap[t.id] = t;
+        });
+
+        list.innerHTML = state.truckPriority
+          .map((tid, idx) => {
+            const t = truckMap[tid] || { id: tid, tr: '', ch: '' };
+            return `
+              <div class="prio-item">
+                <div>
+                  <span class="badge badge-rank" style="margin-right:6px;">#${idx + 1}</span>
+                  <strong>${escapeHtml(t.id)}</strong>
+                  <span style="color:var(--text-secondary);font-size:12px;margin-left:6px;">${escapeHtml(t.tr || '')} ${t.ch ? '· ' + escapeHtml(t.ch) : ''}</span>
+                </div>
+                <div class="prio-controls">
+                  <button type="button" class="btn btn-secondary btn-sm" data-move-prio="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''}>▲</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-move-prio="${idx}" data-dir="1" ${idx === state.truckPriority.length - 1 ? 'disabled' : ''}>▼</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      // =========================================================================
+      // 8. EXPORTACIÓN MULTI-HOJA A EXCEL (.XLS XML SPREADSHEET 2003)
+      // =========================================================================
+      function escapeXml(str) {
+        return String(str === null || str === undefined ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function buildWorksheetXml(name, headers, rows) {
+        const headerRow =
+          '<Row>' +
+          headers
+            .map(h => `<Cell ss:StyleID="sHeader"><Data ss:Type="String">${escapeXml(h)}</Data></Cell>`)
+            .join('') +
+          '</Row>';
+
+        const bodyRows = rows
+          .map(r => {
+            const cells = r
+              .map(val => {
+                if (typeof val === 'number' && !Number.isNaN(val)) {
+                  return `<Cell><Data ss:Type="Number">${val}</Data></Cell>`;
+                }
+                return `<Cell><Data ss:Type="String">${escapeXml(val)}</Data></Cell>`;
+              })
+              .join('');
+            return `<Row>${cells}</Row>`;
+          })
+          .join('');
+
+        return `<Worksheet ss:Name="${escapeXml(name)}"><Table>${headerRow}${bodyRows}</Table></Worksheet>`;
+      }
+
+      function exportToExcelXml() {
+        if (!lastComputed) {
+          showToast('Sin datos para exportar', 'Carga primero un instructivo y stock AMSA.', 'warn');
+          return;
+        }
+
+        const ws1 = buildWorksheetXml(
+          'Resumen_Camiones',
+          ['Camion', 'Despachado', 'Transporte', 'Chofer', 'Rampla', 'Instruido', 'PCD', 'PCR_A09', 'Empacado', 'Faltan', 'Avance_Pct', 'Lineas_OK', 'Total_Lineas', 'Estado'],
+          lastComputed.trucksSummary.map(t => [
+            t.id,
+            t.dispatched ? 'SÍ' : 'NO',
+            t.tr || '',
+            t.ch || '',
+            t.rm || '',
+            t.inst,
+            t.pcd,
+            t.pcr + t.oth,
+            t.asig,
+            t.falt,
+            t.pct,
+            t.okLines,
+            t.totalLines,
+            t.statusLabel
+          ])
+        );
+
+        const ws2 = buildWorksheetXml(
+          'Detalle_Lineas',
+          ['Camion', 'PV', 'PO', 'Cliente', 'Destino', 'Trim', 'Calibre', 'Caja', 'Instruido', 'PCD', 'PCR_A09', 'Asignado', 'Faltan', 'Cruce', 'Nota_PO_Compartida'],
+          lastComputed.enrichedLines.map(l => [
+            l.t,
+            l.pv || '',
+            l.po,
+            l.cl,
+            l.d,
+            l.tr,
+            l.ca,
+            l.cj,
+            l.q,
+            l.asigPcd,
+            l.asigPcr + l.asigOth,
+            l.asig,
+            l.falt,
+            l.matchBy,
+            l.sharedNote || ''
+          ])
+        );
+
+        const ws3 = buildWorksheetXml(
+          'Auditoria_Stock_AMSA',
+          ['Lote_PO_PV', 'Destinatario', 'Trim', 'Presentacion', 'Calibre', 'Caja', 'Bodega_AMSA', 'Pallets', 'Total_Cajas', 'Ya_Asignadas', 'Disponible_Sin_Match', 'Kilos'],
+          lastComputed.unmatchedStock.map(s => [
+            s.lote,
+            s.dest || '',
+            s.kt,
+            s.kp,
+            s.kc,
+            s.kj,
+            s.bod || '',
+            s.pal,
+            s.e,
+            s.usedTotal,
+            s.rem,
+            s.kg
+          ])
+        );
+
+        const fullXml =
+          `<?xml version="1.0" encoding="UTF-8"?>` +
+          `<?mso-application progid="Excel.Sheet"?>` +
+          `<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" ` +
+          `xmlns:o="urn:schemas-microsoft-com:office:office" ` +
+          `xmlns:x="urn:schemas-microsoft-com:office:excel" ` +
+          `xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">` +
+          `<Styles><Style ss:ID="sHeader"><Font ss:Bold="1"/><Interior ss:Color="#D9E1F2" ss:Pattern="Solid"/></Style></Styles>` +
+          ws1 +
+          ws2 +
+          ws3 +
+          `</Workbook>`;
+
+        const blob = new Blob([fullXml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Cruce_Despacho_AMSA_${new Date().toISOString().slice(0, 10)}.xls`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exportación completada', 'Se descargó el reporte Excel con 3 hojas.', 'ok');
+      }
+
+      // =========================================================================
+      // 9. MANEJO DE CARGA RECURRENTE (N VECES) Y EVENTOS DE INTERFAZ
+      // =========================================================================
+      async function handleFilesUpload(fileList) {
+        if (!fileList || fileList.length === 0) return;
+        const loader = document.getElementById('loader-bar');
+        const loaderDetail = document.getElementById('loader-detail');
+        loader.classList.add('active');
+
+        const prevTotalInst = state.items.reduce((a, x) => a + x.q, 0);
+        const prevAmsaBoxes = state.meta.amsaBoxes || 0;
+
+        try {
+          for (let i = 0; i < fileList.length; i++) {
+            const f = fileList[i];
+            loaderDetail.textContent = f.name;
+            const parsed = await parseExcelFile(f);
+
+            if (parsed.kind === 'instructivo') {
+              const newTotalInst = parsed.items.reduce((a, x) => a + x.q, 0);
+              const delta = newTotalInst - prevTotalInst;
+              const deltaStr = prevTotalInst > 0 ? ` (${delta >= 0 ? '+' : ''}${fmtInt(delta)} cj vs anterior)` : '';
+
+              state.trucks = parsed.trucks;
+              state.items = parsed.items;
+              state.truckPriority = parsed.trucks.map(t => t.id);
+              state.dispatchedTrucks = (state.dispatchedTrucks || []).filter(id => parsed.trucks.some(t => t.id === id));
+              state.meta.instFile = parsed.fileName;
+              state.meta.instTime = nowTimeStr();
+              state.updatedAt = `${new Date().toLocaleDateString('es-CL')} ${nowTimeStr()}`;
+              expandedTrucks = new Set(parsed.trucks.slice(0, 2).map(t => t.id));
+
+              state.logs.unshift({
+                time: nowTimeStr(),
+                type: 'Instructivo',
+                file: parsed.fileName,
+                detail: `${parsed.trucks.length} camiones · ${parsed.items.length} líneas · ${fmtInt(newTotalInst)} cj instruidas${deltaStr}`
+              });
+
+              showToast(
+                'Instructivo actualizado',
+                `${parsed.trucks.length} camiones y ${fmtInt(newTotalInst)} cajas cargadas.`,
+                'ok'
+              );
+            } else if (parsed.kind === 'stock') {
+              const delta = parsed.amsaBoxes - prevAmsaBoxes;
+              const deltaStr = prevAmsaBoxes > 0 ? ` (${delta >= 0 ? '+' : ''}${fmtInt(delta)} cj AMSA)` : '';
+
+              state.stock = parsed.stockAgg;
+              state.meta.stockFile = parsed.fileName;
+              state.meta.stockTime = nowTimeStr();
+              state.meta.amsaBoxes = parsed.amsaBoxes;
+              state.meta.excludedSfBoxes = parsed.excludedSfBoxes;
+              state.updatedAt = `${new Date().toLocaleDateString('es-CL')} ${nowTimeStr()}`;
+
+              state.logs.unshift({
+                time: nowTimeStr(),
+                type: 'Stock AMSA',
+                file: parsed.fileName,
+                detail: `${fmtInt(parsed.amsaBoxes)} cj válidas AMSA (${fmtInt(parsed.excludedSfBoxes)} cj Sea Flavors excluidas)${deltaStr}`
+              });
+
+              showToast(
+                'Stock Online AMSA actualizado',
+                `${fmtInt(parsed.amsaBoxes)} cajas AMSA válidas (${fmtInt(parsed.excludedSfBoxes)} excluidas Sea Flavors).`,
+                'ok'
+              );
+            }
+          }
+
+          saveStateSafe(state);
+          renderAll();
+        } catch (err) {
+          console.error(err);
+          showToast('Error al leer archivo Excel', err.message || 'Verifica el formato del libro.', 'err');
+        } finally {
+          loader.classList.remove('active');
+          loaderDetail.textContent = '';
+          document.getElementById('input-inst').value = '';
+          document.getElementById('input-stock').value = '';
+        }
+      }
+
+      function setupDropzone(zoneId, inputId) {
+        const zone = document.getElementById(zoneId);
+        const input = document.getElementById(inputId);
+
+        zone.addEventListener('click', () => input.click());
+        zone.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            input.click();
+          }
+        });
+
+        zone.addEventListener('dragover', e => {
+          e.preventDefault();
+          zone.classList.add('drag-over');
+        });
+        zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+        zone.addEventListener('drop', e => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+          if (e.dataTransfer && e.dataTransfer.files) {
+            handleFilesUpload(e.dataTransfer.files);
+          }
+        });
+
+        input.addEventListener('change', e => {
+          if (e.target && e.target.files) {
+            handleFilesUpload(e.target.files);
+          }
+        });
+      }
+
+      function bindEvents() {
+        setupDropzone('dz-inst', 'input-inst');
+        setupDropzone('dz-stock', 'input-stock');
+
+        document.getElementById('btn-empty-inst').addEventListener('click', () => {
+          document.getElementById('input-inst').click();
+        });
+        document.getElementById('btn-empty-stock').addEventListener('click', () => {
+          document.getElementById('input-stock').click();
+        });
+        document.getElementById('btn-restore-sample').addEventListener('click', () => {
+          state = createSampleState();
+          expandedTrucks = new Set(['Camión N°1', 'Camión N°2']);
+          saveStateSafe(state);
+          renderAll();
+          showToast('Datos restaurados (v1.2)', 'Se cargó nuevamente el corte base 11-12-2026.', 'ok');
+        });
+
+        // Exportar Excel
+        document.getElementById('btn-export').addEventListener('click', exportToExcelXml);
+
+        // Modales: Prioridad PO y Limpiar Todo
+        document.getElementById('btn-open-prio').addEventListener('click', () => {
+          renderPriorityModal();
+          document.getElementById('modal-prio').classList.add('open');
+        });
+
+        document.getElementById('btn-reset-prio').addEventListener('click', () => {
+          state.truckPriority = state.trucks.map(t => t.id);
+          saveStateSafe(state);
+          renderPriorityModal();
+          renderAll();
+          showToast('Prioridad restablecida', 'Asignación ordenada correlativamente por N° de camión.', 'ok');
+        });
+
+        document.getElementById('prio-list').addEventListener('click', e => {
+          const btn = e.target.closest('[data-move-prio]');
+          if (!btn) return;
+          const idx = parseInt(btn.getAttribute('data-move-prio'), 10);
+          const dir = parseInt(btn.getAttribute('data-dir'), 10);
+          const targetIdx = idx + dir;
+          if (targetIdx < 0 || targetIdx >= state.truckPriority.length) return;
+          const arr = [...state.truckPriority];
+          const tmp = arr[idx];
+          arr[idx] = arr[targetIdx];
+          arr[targetIdx] = tmp;
+          state.truckPriority = arr;
+          saveStateSafe(state);
+          renderPriorityModal();
+          renderAll();
+        });
+
+        document.getElementById('btn-open-clear').addEventListener('click', () => {
+          document.getElementById('modal-clear').classList.add('open');
+        });
+
+        document.getElementById('btn-confirm-clear').addEventListener('click', () => {
+          clearStorageSafe();
+          state = createEmptyState();
+          expandedTrucks.clear();
+          highlightedTruck = null;
+          document.getElementById('input-inst').value = '';
+          document.getElementById('input-stock').value = '';
+          document.getElementById('search-input').value = '';
+          document.getElementById('status-filter').value = 'all';
+          document.getElementById('modal-clear').classList.remove('open');
+          renderAll();
+          showToast('Tablero limpio', 'Se eliminaron todos los archivos y datos cargados.', 'warn');
+        });
+
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const modalId = btn.getAttribute('data-close-modal');
+            const m = document.getElementById(modalId);
+            if (m) m.classList.remove('open');
+          });
+        });
+
+        document.querySelectorAll('.modal-backdrop').forEach(bd => {
+          bd.addEventListener('click', e => {
+            if (e.target === bd) bd.classList.remove('open');
+          });
+        });
+
+        // Pestañas
+        document.getElementById('tabs-nav').addEventListener('click', e => {
+          const btn = e.target.closest('[data-tab]');
+          if (!btn) return;
+          activeTab = btn.getAttribute('data-tab');
+          if (lastComputed) renderTabsAndViews(lastComputed);
+        });
+
+        // Filtros
+        document.getElementById('search-input').addEventListener('input', () => {
+          if (lastComputed) renderTabsAndViews(lastComputed);
+        });
+        document.getElementById('status-filter').addEventListener('change', () => {
+          if (lastComputed) renderTabsAndViews(lastComputed);
+        });
+
+        // Expandir / Contraer todos los camiones
+        document.getElementById('btn-expand-all').addEventListener('click', () => {
+          if (!lastComputed) return;
+          if (expandedTrucks.size >= lastComputed.trucksSummary.length) {
+            expandedTrucks.clear();
+          } else {
+            lastComputed.trucksSummary.forEach(t => expandedTrucks.add(t.id));
+          }
+          renderTabsAndViews(lastComputed);
+        });
+
+        // Delegación para check de despachado, acordeones y salto desde Top 4 / Gráfico / Resumen
+        document.getElementById('dashboard-content').addEventListener('change', e => {
+          const dispChk = e.target.closest('[data-toggle-dispatch]');
+          if (dispChk) {
+            const tid = dispChk.getAttribute('data-toggle-dispatch');
+            toggleTruckDispatched(tid);
+          }
+        });
+
+        document.getElementById('dashboard-content').addEventListener('click', e => {
+          if (e.target.closest('[data-toggle-dispatch]') || e.target.closest('[data-stop-toggle]') || e.target.closest('[data-stop-jump]')) {
+            return;
+          }
+          const toggleHdr = e.target.closest('[data-toggle-truck]');
+          if (toggleHdr) {
+            const tid = toggleHdr.getAttribute('data-toggle-truck');
+            if (expandedTrucks.has(tid)) expandedTrucks.delete(tid);
+            else expandedTrucks.add(tid);
+            if (lastComputed) renderTabsAndViews(lastComputed);
+            return;
+          }
+
+          const jumpEl = e.target.closest('[data-jump-truck]');
+          if (jumpEl) {
+            const tid = jumpEl.getAttribute('data-jump-truck');
+            activeTab = 'trucks';
+            expandedTrucks.add(tid);
+            highlightedTruck = tid;
+            if (lastComputed) renderTabsAndViews(lastComputed);
+            const acc = document.getElementById(`acc-${tid}`);
+            if (acc) {
+              acc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }
+        });
+      }
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === STORAGE_KEY) location.reload();
+      });
+      // Inicialización
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
