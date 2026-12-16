@@ -1180,6 +1180,9 @@
           <input type="file" id="input-inst" class="hidden-input" accept=".xlsx,.xlsm,.xls" multiple />
           <input type="file" id="input-stock" class="hidden-input" accept=".xlsx,.xlsm,.xls" multiple />
 
+          <button type="button" class="btn btn-cyan" id="btn-publish" title="Sube el cálculo actual a datos.json para que top4.html lo vea online">
+            <span>☁ Publicar TOP 4</span>
+          </button>
           <button type="button" class="btn btn-secondary" id="btn-open-prio">
             <span>⇅ Prioridad PO</span>
           </button>
@@ -2257,7 +2260,7 @@
         };
       }
 
-      let state = loadStateSafe() || createSampleState();
+      let state = createSampleState();
       if (!Array.isArray(state.dispatchedTrucks)) state.dispatchedTrucks = [];
       let activeTab = 'trucks';
       let expandedTrucks = new Set(['Camión N°1', 'Camión N°2']);
@@ -3387,6 +3390,83 @@
       }
 
       // =========================================================================
+      // 8b. PUBLICAR datos.json EN GITHUB (para top4.html online)
+      // =========================================================================
+      const GH_REPO = 'foyarzun/top4_AMSA';
+      const GH_PATH = 'datos.json';
+      const GH_BRANCH = 'main';
+      const GH_TOKEN_KEY = 'amsa_gh_token';
+
+      async function publishToGitHub() {
+        if (!state.trucks.length || !state.items.length) {
+          showToast('Nada que publicar', 'Carga primero un instructivo y un stock AMSA.', 'warn');
+          return;
+        }
+        let token = '';
+        try { token = window.localStorage.getItem(GH_TOKEN_KEY) || ''; } catch (e) {}
+        if (!token) {
+          token = (window.prompt('Pega tu token de GitHub (fine-grained, solo repo top4_AMSA, permiso Contents: Read and write). Se guarda solo en este navegador:') || '').trim();
+          if (!token) return;
+        }
+        const btn = document.getElementById('btn-publish');
+        btn.disabled = true;
+        try {
+          const payload = {
+            publishedAt: new Date().toISOString(),
+            updatedAt: state.updatedAt,
+            meta: state.meta,
+            trucks: state.trucks,
+            items: state.items,
+            stock: state.stock,
+            truckPriority: state.truckPriority,
+            dispatchedTrucks: state.dispatchedTrucks || []
+          };
+          const body64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+          const url = `https://api.github.com/repos/${GH_REPO}/contents/${GH_PATH}`;
+          const headers = {
+            'Authorization': 'Bearer ' + token,
+            'Accept': 'application/vnd.github+json'
+          };
+          let sha;
+          const getResp = await fetch(`${url}?ref=${GH_BRANCH}`, { headers });
+          if (getResp.status === 200) sha = (await getResp.json()).sha;
+          else if (getResp.status !== 404) throw Object.assign(new Error('GitHub respondió ' + getResp.status), { status: getResp.status });
+
+          const putResp = await fetch(url, {
+            method: 'PUT',
+            headers: { ...headers, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: 'Publicar corte TOP 4 ' + new Date().toLocaleString('es-CL'),
+              content: body64,
+              branch: GH_BRANCH,
+              ...(sha ? { sha } : {})
+            })
+          });
+          if (!putResp.ok) throw Object.assign(new Error('GitHub respondió ' + putResp.status), { status: putResp.status });
+
+          try { window.localStorage.setItem(GH_TOKEN_KEY, token); } catch (e) {}
+          state.logs.unshift({
+            time: nowTimeStr(),
+            type: 'Publicado',
+            file: GH_PATH,
+            detail: 'Corte publicado en GitHub para la vista top4.html'
+          });
+          saveStateSafe(state);
+          renderAll();
+          showToast('Publicado', 'top4.html se actualizará en 1-2 minutos para todos.', 'ok');
+        } catch (err) {
+          if (err.status === 401 || err.status === 403) {
+            try { window.localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
+            showToast('Token rechazado', 'Revisa el token (permiso Contents: Read and write sobre top4_AMSA) y vuelve a intentar.', 'err');
+          } else {
+            showToast('No se pudo publicar', err.message || 'Error de red.', 'err');
+          }
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      // =========================================================================
       // 9. MANEJO DE CARGA RECURRENTE (N VECES) Y EVENTOS DE INTERFAZ
       // =========================================================================
       async function handleFilesUpload(fileList) {
@@ -3521,6 +3601,7 @@
 
         // Exportar Excel
         document.getElementById('btn-export').addEventListener('click', exportToExcelXml);
+        document.getElementById('btn-publish').addEventListener('click', publishToGitHub);
 
         // Modales: Prioridad PO y Limpiar Todo
         document.getElementById('btn-open-prio').addEventListener('click', () => {
@@ -3649,12 +3730,34 @@
         });
       }
 
-      window.addEventListener('storage', function (e) {
-        if (e.key === STORAGE_KEY) location.reload();
-      });
+      // Vista online: lee datos.json publicado en el repositorio y refresca cada 60 s
+      async function loadPublished() {
+        try {
+          const r = await fetch('datos.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!r.ok) return;
+          const d = await r.json();
+          if (!d || !Array.isArray(d.trucks) || !Array.isArray(d.items)) return;
+          if (state.publishedAt === d.publishedAt) return;
+          state = {
+            meta: d.meta || {},
+            trucks: d.trucks,
+            items: d.items,
+            stock: d.stock || [],
+            truckPriority: d.truckPriority || d.trucks.map(x => x.id),
+            dispatchedTrucks: d.dispatchedTrucks || [],
+            logs: [],
+            updatedAt: (d.updatedAt || '') + ' · publicado ' + new Date(d.publishedAt).toLocaleString('es-CL'),
+            publishedAt: d.publishedAt
+          };
+          renderAll();
+        } catch (e) { /* sin datos.json: se mantiene el corte base */ }
+      }
+
       // Inicialización
       bindEvents();
       renderAll();
+      loadPublished();
+      setInterval(loadPublished, 60000);
     })();
   </script>
 </body>
