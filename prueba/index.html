@@ -2930,8 +2930,34 @@
             x.info.hasNonMia ? `destino no MIA (${x.info.nonMia.join(', ')})` : 'solo MIA',
             `agencia ${x.info.agency}` + (sameAgency.length ? ` (junto a ${sameAgency.join(', ')})` : '')
           ].join(' · ');
+          // PO listas vs pendientes de este camión (una PO está lista si todas sus líneas están completas)
+          const poAgg = {};
+          t.lines.forEach(l => {
+            if (!poAgg[l.po]) poAgg[l.po] = { po: l.po, q: 0, falt: 0, cl: l.cl || '' };
+            poAgg[l.po].q += l.q;
+            poAgg[l.po].falt += l.falt;
+          });
+          const poAll = Object.values(poAgg);
+          const poReady = poAll.filter(p => p.falt === 0);
+          const poPend = poAll.filter(p => p.falt > 0);
+          const chipOk = p => `<span class="badge badge-rank-1" title="${escapeHtml(p.cl)}" style="text-transform:none;">${escapeHtml(p.po)} · ${fmtInt(p.q)} cj</span>`;
+          const chipPend = p => `<span class="badge" title="${escapeHtml(p.cl)}" style="text-transform:none;background:var(--rose-bg);color:#fda4af;border:1px solid var(--rose-border);">${escapeHtml(p.po)} · faltan ${fmtInt(p.falt)} cj</span>`;
+          const poRow = `
+            <tr class="po-detail-row">
+              <td></td>
+              <td colspan="8" style="padding-top:2px;">
+                <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+                  <span style="font-size:11.5px;font-weight:700;color:#6ee7b7;">PO listas (${poReady.length}/${poAll.length}):</span>
+                  ${poReady.length ? poReady.map(chipOk).join(' ') : '<span style="font-size:11.5px;color:var(--text-muted);">ninguna</span>'}
+                </div>
+                ${poPend.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:5px;">
+                  <span style="font-size:11.5px;font-weight:700;color:#fda4af;">PO pendientes (${poPend.length}):</span>
+                  ${poPend.map(chipPend).join(' ')}
+                </div>` : ''}
+              </td>
+            </tr>`;
           return `
-            <tr data-jump-truck="${escapeHtml(t.id)}" style="cursor:pointer;">
+            <tr data-jump-truck="${escapeHtml(t.id)}" style="cursor:pointer;border-bottom:none;">
               <td class="num"><strong>${pos}</strong></td>
               <td>
                 <strong style="color:#fff;">${escapeHtml(t.id)}</strong>
@@ -2944,7 +2970,7 @@
               <td class="num c-rose">${fmtInt(t.falt)}</td>
               <td class="num"><strong>${fmtPct(t.pct)}</strong></td>
               <td style="color:var(--text-secondary);font-size:11.5px;">${escapeHtml(motivo)}</td>
-            </tr>`;
+            </tr>${poRow}`;
         }).join('');
         return `
           <div class="table-wrap"><table>
