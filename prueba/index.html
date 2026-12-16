@@ -1590,6 +1590,10 @@
         return Math.round(Number(n) || 0).toLocaleString('es-CL');
       }
 
+      function fmtKg(n) {
+        return Math.round(Number(n) || 0).toLocaleString('es-CL') + ' kg';
+      }
+
       function fmtPct(n) {
         return (Number(n) || 0).toFixed(1) + '%';
       }
@@ -2369,6 +2373,7 @@
           let asigPcd = 0;
           let asigPcr = 0;
           let asigOth = 0;
+          let asigKg = 0;
           let matchBy = '-';
           const matchedBodegas = new Set();
 
@@ -2406,6 +2411,7 @@
               asigPcd += takePcd;
               need -= takePcd;
               s.usedBy[line.t] = (s.usedBy[line.t] || 0) + takePcd;
+              asigKg += takePcd * (s.e > 0 ? s.kg / s.e : 0);
               matchedBodegas.add('PCD');
             }
           });
@@ -2418,6 +2424,7 @@
               asigPcr += takePcr;
               need -= takePcr;
               s.usedBy[line.t] = (s.usedBy[line.t] || 0) + takePcr;
+              asigKg += takePcr * (s.e > 0 ? s.kg / s.e : 0);
               matchedBodegas.add('PCR');
             }
           });
@@ -2430,6 +2437,7 @@
               asigOth += takeOth;
               need -= takeOth;
               s.usedBy[line.t] = (s.usedBy[line.t] || 0) + takeOth;
+              asigKg += takeOth * (s.e > 0 ? s.kg / s.e : 0);
               if (s.bod) matchedBodegas.add(s.bod);
             }
           });
@@ -2447,6 +2455,7 @@
             asigPcd,
             asigPcr,
             asigOth,
+            asigKg,
             falt,
             ok: line.q > 0 && falt === 0,
             bodegasStr: Array.from(matchedBodegas).join(', ') || '—'
@@ -2497,6 +2506,7 @@
           const pcr = lines.reduce((a, l) => a + l.asigPcr, 0);
           const oth = lines.reduce((a, l) => a + l.asigOth, 0);
           const falt = lines.reduce((a, l) => a + l.falt, 0);
+          const kg = lines.reduce((a, l) => a + (l.asigKg || 0), 0);
           const okLines = lines.filter(l => l.ok).length;
           const totalLines = lines.length;
           const pct = inst > 0 ? Math.round((asig / inst) * 1000) / 10 : 0;
@@ -2536,6 +2546,7 @@
             pcr,
             oth,
             falt,
+            kg,
             pct,
             okLines,
             totalLines,
@@ -2933,19 +2944,20 @@
           // PO listas vs pendientes de este camión (una PO está lista si todas sus líneas están completas)
           const poAgg = {};
           t.lines.forEach(l => {
-            if (!poAgg[l.po]) poAgg[l.po] = { po: l.po, q: 0, falt: 0, cl: l.cl || '' };
+            if (!poAgg[l.po]) poAgg[l.po] = { po: l.po, q: 0, kg: 0, falt: 0, cl: l.cl || '' };
             poAgg[l.po].q += l.q;
+            poAgg[l.po].kg += l.asigKg || 0;
             poAgg[l.po].falt += l.falt;
           });
           const poAll = Object.values(poAgg);
           const poReady = poAll.filter(p => p.falt === 0);
           const poPend = poAll.filter(p => p.falt > 0);
-          const chipOk = p => `<span class="badge badge-rank-1" title="${escapeHtml(p.cl)}" style="text-transform:none;">${escapeHtml(p.po)} · ${fmtInt(p.q)} cj</span>`;
-          const chipPend = p => `<span class="badge" title="${escapeHtml(p.cl)}" style="text-transform:none;background:var(--rose-bg);color:#fda4af;border:1px solid var(--rose-border);">${escapeHtml(p.po)} · faltan ${fmtInt(p.falt)} cj</span>`;
+          const chipOk = p => `<span class="badge badge-rank-1" title="${escapeHtml(p.cl)}" style="text-transform:none;">${escapeHtml(p.po)} · ${fmtInt(p.q)} cj · ${fmtKg(p.kg)}</span>`;
+          const chipPend = p => `<span class="badge" title="${escapeHtml(p.cl)}" style="text-transform:none;background:var(--rose-bg);color:#fda4af;border:1px solid var(--rose-border);">${escapeHtml(p.po)} · faltan ${fmtInt(p.falt)} cj · ${fmtKg(p.kg)} empacados</span>`;
           const poRow = `
             <tr class="po-detail-row">
               <td></td>
-              <td colspan="8" style="padding-top:2px;">
+              <td colspan="9" style="padding-top:2px;">
                 <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
                   <span style="font-size:11.5px;font-weight:700;color:#6ee7b7;">PO listas (${poReady.length}/${poAll.length}):</span>
                   ${poReady.length ? poReady.map(chipOk).join(' ') : '<span style="font-size:11.5px;color:var(--text-muted);">ninguna</span>'}
@@ -2967,6 +2979,7 @@
               <td>${destBadges}</td>
               <td class="num">${fmtInt(t.inst)}</td>
               <td class="num c-emerald"><strong>${fmtInt(t.asig)}</strong></td>
+              <td class="num"><strong>${fmtKg(t.kg)}</strong></td>
               <td class="num c-rose">${fmtInt(t.falt)}</td>
               <td class="num"><strong>${fmtPct(t.pct)}</strong></td>
               <td style="color:var(--text-secondary);font-size:11.5px;">${escapeHtml(motivo)}</td>
@@ -2976,7 +2989,7 @@
           <div class="table-wrap"><table>
             <thead><tr>
               <th class="num">#</th><th>Camión</th><th>Agencia</th><th>Destinos</th>
-              <th class="num">Instruido</th><th class="num">Empacado</th><th class="num">Faltan</th>
+              <th class="num">Instruido</th><th class="num">Empacado</th><th class="num">Kilos empacados</th><th class="num">Faltan</th>
               <th class="num">% Avance</th><th>Motivo de la sugerencia</th>
             </tr></thead>
             <tbody>${rows}</tbody>
@@ -3001,7 +3014,7 @@
             dentro de cada grupo se juntan los camiones de la misma agencia (transportista).
           </div>
           <div>
-            <h3 class="panel-title" style="margin-bottom:6px;">✅ Listos para salir (100% empacado) <span class="pill">${ready.length}</span></h3>
+            <h3 class="panel-title" style="margin-bottom:6px;">✅ Listos para salir (100% empacado) <span class="pill">${ready.length}</span> <span class="pill">${fmtKg(ready.reduce((a, x) => a + x.t.kg, 0))}</span></h3>
             <div class="panel-sub" style="margin-bottom:8px;">${escapeHtml(note)}</div>
             ${suggestTableHtml(ready, true)}
           </div>
