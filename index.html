@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOP 4 Sugerencias de Carga en Andén — AMSA</title>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-surface: #0f172a;
+      --bg-card: #131c31;
+      --bg-inset: #090f1d;
+      --border: #22304a;
+      --border-strong: #334669;
+      --text-main: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.42);
+      --cyan: #06b6d4;
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --sky-border: rgba(56, 189, 248, 0.42);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(245, 158, 11, 0.42);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.15);
+      --rose-border: rgba(244, 63, 94, 0.42);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.15);
+      --purple-border: rgba(168, 85, 247, 0.42);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Contenedor estrecho centrado optimizado para visualización vertical */
+    .vertical-shell {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .pill-amsa {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Disposición estrictamente vertical para el TOP 4 */
+    .top4-vertical-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sug-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .sug-card:hover {
+      border-color: var(--sky);
+    }
+
+    .sug-card.ready {
+      border-color: var(--emerald-border);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.11) 0%, var(--bg-card) 55%);
+    }
+
+    .sug-card.closing {
+      border-color: var(--amber-border);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.10) 0%, var(--bg-card) 55%);
+    }
+
+    .sug-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .badge-rank-1 {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+    }
+
+    .badge-rank {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .badge-shared {
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border: 1px solid var(--amber-border);
+    }
+
+    .badge-pv {
+      background: var(--purple-bg);
+      color: #e9d5ff;
+      border: 1px solid var(--purple-border);
+    }
+
+    .sug-pct {
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sug-truck-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sug-truck-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .sug-carrier {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .sug-meta-line {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .prog-fill-pcd {
+      height: 100%;
+      background: var(--emerald);
+    }
+
+    .prog-fill-pcr {
+      height: 100%;
+      background: var(--sky);
+    }
+
+    .status-banner {
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .st-ready {
+      background: var(--emerald-bg);
+      color: #6ee7b7;
+      border-color: var(--emerald-border);
+    }
+
+    .st-closing {
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border-color: var(--amber-border);
+    }
+
+    .st-progress {
+      background: var(--sky-bg);
+      color: #7dd3fc;
+      border-color: var(--sky-border);
+    }
+
+    .st-pending {
+      background: var(--rose-bg);
+      color: #fda4af;
+      border-color: var(--rose-border);
+    }
+
+    .pending-list-mini {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .mini-lbl {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .mini-val {
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .c-emerald { color: #34d399; }
+    .c-sky { color: #38bdf8; }
+    .c-main { color: #ffffff; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="vertical-shell">
+    <section class="panel">
+      <div class="panel-header">
+        <div class="header-top-row">
+          <h1 class="panel-title">🚛 TOP 4 Sugerencias de Carga en Andén</h1>
+          <span class="pill-amsa">Solo Stock AMSA · PCD → PCR</span>
+        </div>
+        <p class="panel-sub">
+          Priorizado por cierre efectivo (100% listo primero), mayor % de avance y disponibilidad en PCD AMSA.
+        </p>
+      </div>
+
+      <!-- Contenedor vertical de las 4 tarjetas -->
+      <div class="top4-vertical-list" id="top4-vertical-list"></div>
+
+      <div class="footer-note">
+        Corte operativo AMSA · Asignación sin doble conteo
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Datos del TOP 4 de cargas en andén (corte 11-12-2026)
+      const TOP4_DATA = [
+        {
+          rank: 1,
+          id: 'Camión N°4',
+          carrier: 'BERGER',
+          driver: 'HECTOR FONTEALBA',
+          trailer: 'PJRX50//KYRC20',
+          inst: 909,
+          asig: 905,
+          pcd: 1,
+          pcr: 904,
+          pct: 99.6,
+          okLines: 2,
+          totalLines: 4,
+          sharedPo: false,
+          matchPv: true,
+          statusCode: 'closing',
+          statusLabel: 'En cierre · Faltan 4 cj',
+          pending: [
+            { po: '22005406', desc: 'Filete TD 3-4 lbs', falt: 2 },
+            { po: '22005410', desc: 'Filete TD 3-4 lbs', falt: 2 }
+          ],
+          morePendingCount: 0
+        },
+        {
+          rank: 2,
+          id: 'Camión N°1',
+          carrier: 'BERGER',
+          driver: 'HECTOR LEIVA',
+          trailer: 'VWFT69//PXJD35',
+          inst: 840,
+          asig: 820,
+          pcd: 770,
+          pcr: 50,
+          pct: 97.6,
+          okLines: 1,
+          totalLines: 2,
+          sharedPo: true,
+          matchPv: false,
+          statusCode: 'closing',
+          statusLabel: 'En cierre · Faltan 20 cj',
+          pending: [
+            { po: '4200064848', desc: 'TRIM D 3-4LB', falt: 20 }
+          ],
+          morePendingCount: 0
+        },
+        {
+          rank: 3,
+          id: 'Camión N°7',
+          carrier: 'Sin transp.',
+          driver: 'Chofer pendiente',
+          trailer: '',
+          inst: 728,
+          asig: 385,
+          pcd: 80,
+          pcr: 305,
+          pct: 52.9,
+          okLines: 3,
+          totalLines: 10,
+          sharedPo: true,
+          matchPv: false,
+          statusCode: 'progress',
+          statusLabel: 'En proceso · Faltan 343 cj',
+          pending: [
+            { po: '4200064861', desc: 'PORC.NORM. 8-8OZ', falt: 60 },
+            { po: '4200064875', desc: 'TRIM D 3-4LB', falt: 75 },
+            { po: '4200064875', desc: 'TRIM E 2-3LB', falt: 30 }
+          ],
+          morePendingCount: 4
+        },
+        {
+          rank: 4,
+          id: 'Camión N°2',
+          carrier: 'BERGER',
+          driver: 'LUIS ASTUDILLO',
+          trailer: 'TRGT32//HGKS18',
+          inst: 873,
+          asig: 424,
+          pcd: 0,
+          pcr: 424,
+          pct: 48.6,
+          okLines: 2,
+          totalLines: 23,
+          sharedPo: false,
+          matchPv: true,
+          statusCode: 'pending',
+          statusLabel: 'Pendiente / Baja carga · Faltan 449 cj',
+          pending: [
+            { po: '4200064801', desc: 'S / SPECIF. 14-16LB', falt: 48 },
+            { po: '4200064801', desc: 'S / SPECIF. 16-18LB', falt: 24 },
+            { po: '4200064879', desc: 'TRIM D 3-4LB', falt: 40 }
+          ],
+          morePendingCount: 18
+        }
+      ];
+
+      function escapeHtml(val) {
+        return String(val || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function fmtInt(n) {
+        return Math.round(Number(n) || 0).toLocaleString('es-CL');
+      }
+
+      function renderVerticalTop4(list) {
+        const container = document.getElementById('top4-vertical-list');
+        container.innerHTML = list
+          .map(t => {
+            const cardCls = t.statusCode === 'ready' ? 'ready' : t.statusCode === 'closing' ? 'closing' : '';
+            const statusCls =
+              t.statusCode === 'ready'
+                ? 'st-ready'
+                : t.statusCode === 'closing'
+                ? 'st-closing'
+                : t.statusCode === 'progress'
+                ? 'st-progress'
+                : 'st-pending';
+
+            const rankBadgeCls = t.rank === 1 ? 'badge-rank-1' : 'badge-rank';
+            const pcdPct = t.inst > 0 ? Math.min(100, (t.pcd / t.inst) * 100) : 0;
+            const pcrPct = t.inst > 0 ? Math.min(100 - pcdPct, (t.pcr / t.inst) * 100) : 0;
+
+            let pendHtml = '';
+            if (t.pending && t.pending.length > 0) {
+              const items = t.pending.map(
+                p =>
+                  `<div>• PO <span class="mono">${escapeHtml(p.po)}</span> (${escapeHtml(p.desc)}): faltan <strong>${fmtInt(p.falt)} cj</strong></div>`
+              );
+              if (t.morePendingCount > 0) {
+                items.push(`<div style="color:var(--text-muted);">+ ${t.morePendingCount} líneas pendientes más...</div>`);
+              }
+              pendHtml = `<div class="pending-list-mini">${items.join('')}</div>`;
+            }
+
+            return `
+              <article class="sug-card ${cardCls}">
+                <div class="sug-top">
+                  <div class="badges-row">
+                    <span class="badge ${rankBadgeCls}">PRIORIDAD #${t.rank}</span>
+                    ${t.sharedPo ? `<span class="badge badge-shared">PO Compartida</span>` : ''}
+                    ${t.matchPv ? `<span class="badge badge-pv">Match PV</span>` : ''}
+                  </div>
+                  <div class="sug-pct">${t.pct.toFixed(1)}%</div>
+                </div>
+
+                <div class="sug-truck-row">
+                  <div class="sug-truck-name">${escapeHtml(t.id)}</div>
+                  <div class="sug-carrier">${escapeHtml(t.carrier)}</div>
+                </div>
+
+                <div class="sug-meta-line">
+                  ${escapeHtml(t.driver)}${t.trailer ? ' · ' + escapeHtml(t.trailer) : ''} · <strong>${fmtInt(t.asig)} / ${fmtInt(t.inst)} cj</strong>
+                </div>
+
+                <div class="prog-track">
+                  <div class="prog-fill-pcd" style="width:${pcdPct.toFixed(1)}%"></div>
+                  <div class="prog-fill-pcr" style="width:${pcrPct.toFixed(1)}%"></div>
+                </div>
+
+                <div class="status-banner ${statusCls}">${escapeHtml(t.statusLabel)}</div>
+
+                ${pendHtml}
+
+                <div class="mini-metrics">
+                  <div>
+                    <div class="mini-lbl">PCD Listo</div>
+                    <div class="mini-val c-emerald">${fmtInt(t.pcd)} cj</div>
+                  </div>
+                  <div>
+                    <div class="mini-lbl">PCR / A09</div>
+                    <div class="mini-val c-sky">${fmtInt(t.pcr)} cj</div>
+                  </div>
+                  <div>
+                    <div class="mini-lbl">Líneas OK</div>
+                    <div class="mini-val c-main">${t.okLines}/${t.totalLines}</div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      renderVerticalTop4(TOP4_DATA);
+    })();
+  </script>
+</body>
+</html>
