@@ -552,6 +552,18 @@
       border: 1px solid rgba(217, 70, 239, 0.4);
     }
 
+    .badge-pal {
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+    }
+
+    .badge-libre {
+      background: rgba(148, 163, 184, 0.16);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
     .badge-dispatched {
       background: rgba(20, 184, 166, 0.18);
       color: #5eead4;
@@ -1237,6 +1249,17 @@
           <span class="pill pill-amsa">Asignación sin doble conteo · PCD → PCR</span>
         </div>
         <div class="top4-grid" id="top4-grid"></div>
+      </section>
+
+      <!-- Cuadro Paletizado (PRUEBA) -->
+      <section class="panel" id="panel-pallets">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">📦 Paletizado de la carga <span class="badge badge-shared">PRUEBA</span></h2>
+            <p class="panel-sub">Pallets asignados a cada camión y cuántas cajas trae cada uno (según Stock Online AMSA). Sirve para distinguir pallet USA de otro tipo por cajas por pallet.</p>
+          </div>
+        </div>
+        <div id="pallets-content" style="display:flex;flex-direction:column;gap:12px;"></div>
       </section>
 
       <!-- Gráfico Horizontal de Barras Apiladas -->
@@ -2123,6 +2146,7 @@
         const targetSet = new Set(Object.values(reqCols).filter(v => v !== undefined));
         const allRows = parseWorksheetRowsStreaming(sheetXml, sharedStrings, targetSet);
 
+        const palTotals = {};
         let totalRows = 0;
         let amsaBoxes = 0;
         let excludedSfBoxes = 0;
@@ -2181,7 +2205,8 @@
               pallets: new Set(),
               kg: 0,
               dest: String(row[reqCols.dest] || '').trim(),
-              bodegas: new Set()
+              bodegas: new Set(),
+              palRows: {}
             };
           }
           const g = groups[key];
@@ -2192,6 +2217,14 @@
 
           const pal = cleanIdStr(row[reqCols.pallet]);
           if (pal) g.pallets.add(pal);
+          const palId = pal || 'SIN PALLET';
+          const pk = palId + '|' + bod;
+          if (!g.palRows[pk]) g.palRows[pk] = { id: palId, n: 0, bod };
+          g.palRows[pk].n++;
+          if (!palTotals[palId]) palTotals[palId] = { n: 0, kj: new Set(), bod: new Set() };
+          palTotals[palId].n++;
+          palTotals[palId].kj.add(kj);
+          if (bod) palTotals[palId].bod.add(bod);
           if (bod) g.bodegas.add(bod);
           const kgVal = typeof row[reqCols.kilos] === 'number' ? row[reqCols.kilos] : parseFloat(String(row[reqCols.kilos] || '0'));
           if (!Number.isNaN(kgVal)) g.kg += kgVal;
@@ -2210,8 +2243,14 @@
           pal: g.pallets.size,
           kg: Math.round(g.kg * 10) / 10,
           dest: g.dest,
-          bod: Array.from(g.bodegas).sort().join(', ')
+          bod: Array.from(g.bodegas).sort().join(', '),
+          pals: Object.values(g.palRows)
         }));
+
+        const palletTotals = {};
+        Object.keys(palTotals).forEach(id => {
+          palletTotals[id] = { n: palTotals[id].n, kj: Array.from(palTotals[id].kj), bod: Array.from(palTotals[id].bod) };
+        });
 
         return {
           kind: 'stock',
@@ -2219,7 +2258,8 @@
           totalRows,
           amsaBoxes,
           excludedSfBoxes,
-          stockAgg
+          stockAgg,
+          palletTotals
         };
       }
 
@@ -2232,6 +2272,7 @@
           trucks: SAMPLE_TRUCKS.map(t => ({ ...t })),
           items: SAMPLE_ITEMS.map(x => ({ ...x })),
           stock: SAMPLE_STOCK.map(s => ({ ...s })),
+          palletTotals: {},
           truckPriority: SAMPLE_TRUCKS.map(t => t.id),
           dispatchedTrucks: [],
           logs: [
@@ -2259,6 +2300,7 @@
           trucks: [],
           items: [],
           stock: [],
+          palletTotals: {},
           truckPriority: [],
           dispatchedTrucks: [],
           logs: [],
@@ -2332,8 +2374,22 @@
           remPcd: s.pcd || 0,
           remPcr: s.pcr || 0,
           remOth: s.oth || 0,
-          usedBy: {}
+          usedBy: {},
+          palPool: (s.pals || []).map(p => ({ ...p, rem: p.n })).sort((a, b) => b.n - a.n)
         }));
+
+        function consumePallets(s, cls, n, use) {
+          let left = n;
+          for (const p of s.palPool) {
+            if (left <= 0) break;
+            const match = cls === 'OTH' ? (p.bod !== 'PCD' && p.bod !== 'PCR') : p.bod === cls;
+            if (!match || p.rem <= 0) continue;
+            const t = Math.min(left, p.rem);
+            p.rem -= t;
+            left -= t;
+            use[p.id] = (use[p.id] || 0) + t;
+          }
+        }
 
         // Indexar POs compartidas entre camiones en el instructivo
         const poTruckStats = {};
@@ -2374,6 +2430,7 @@
           let asigPcr = 0;
           let asigOth = 0;
           let asigKg = 0;
+          const palUse = {};
           let matchBy = '-';
           const matchedBodegas = new Set();
 
@@ -2412,6 +2469,7 @@
               need -= takePcd;
               s.usedBy[line.t] = (s.usedBy[line.t] || 0) + takePcd;
               asigKg += takePcd * (s.e > 0 ? s.kg / s.e : 0);
+              consumePallets(s, 'PCD', takePcd, palUse);
               matchedBodegas.add('PCD');
             }
           });
@@ -2425,6 +2483,7 @@
               need -= takePcr;
               s.usedBy[line.t] = (s.usedBy[line.t] || 0) + takePcr;
               asigKg += takePcr * (s.e > 0 ? s.kg / s.e : 0);
+              consumePallets(s, 'PCR', takePcr, palUse);
               matchedBodegas.add('PCR');
             }
           });
@@ -2438,6 +2497,7 @@
               need -= takeOth;
               s.usedBy[line.t] = (s.usedBy[line.t] || 0) + takeOth;
               asigKg += takeOth * (s.e > 0 ? s.kg / s.e : 0);
+              consumePallets(s, 'OTH', takeOth, palUse);
               if (s.bod) matchedBodegas.add(s.bod);
             }
           });
@@ -2456,6 +2516,7 @@
             asigPcr,
             asigOth,
             asigKg,
+            palUse,
             falt,
             ok: line.q > 0 && falt === 0,
             bodegasStr: Array.from(matchedBodegas).join(', ') || '—'
@@ -2507,6 +2568,12 @@
           const oth = lines.reduce((a, l) => a + l.asigOth, 0);
           const falt = lines.reduce((a, l) => a + l.falt, 0);
           const kg = lines.reduce((a, l) => a + (l.asigKg || 0), 0);
+          const palAgg = {};
+          lines.forEach(l => Object.keys(l.palUse || {}).forEach(id => { palAgg[id] = (palAgg[id] || 0) + l.palUse[id]; }));
+          const pallets = Object.keys(palAgg).map(id => {
+            const info = (state.palletTotals || {})[id];
+            return { id, cj: palAgg[id], total: info ? info.n : palAgg[id], kj: info ? info.kj : [], bod: info ? info.bod : [] };
+          });
           const okLines = lines.filter(l => l.ok).length;
           const totalLines = lines.length;
           const pct = inst > 0 ? Math.round((asig / inst) * 1000) / 10 : 0;
@@ -2547,6 +2614,7 @@
             oth,
             falt,
             kg,
+            pallets,
             pct,
             okLines,
             totalLines,
@@ -2692,6 +2760,7 @@
 
         renderKpis(lastComputed);
         renderTop4(lastComputed);
+        renderPalletPanel(lastComputed);
         renderStackedChart(lastComputed);
         renderTabsAndViews(lastComputed);
       }
@@ -2776,6 +2845,17 @@
         `;
       }
 
+      // Tipo de carga según la columna Observaciones del camión
+      function cargoTypeBadge(ob) {
+        const s = String(ob || '').toUpperCase();
+        const pal = s.includes('PALETIZ');
+        const libre = s.includes('LIBRE');
+        if (pal && libre) return `<span class="badge badge-pal" title="${escapeHtml(ob)}">📦 Paletizada + libre</span>`;
+        if (pal) return `<span class="badge badge-pal" title="${escapeHtml(ob)}">📦 Paletizada</span>`;
+        if (libre) return `<span class="badge badge-libre" title="${escapeHtml(ob)}">Carga libre</span>`;
+        return `<span class="badge badge-libre" title="Sin dato en Observaciones">Carga s/d</span>`;
+      }
+
       function renderTop4(data) {
         const container = document.getElementById('top4-grid');
         if (!data.top4 || data.top4.length === 0) {
@@ -2811,6 +2891,7 @@
                       <span class="badge ${rankBadgeCls}">PRIORIDAD #${rank}</span>
                       ${t.sharedPos.length > 0 ? `<span class="badge badge-shared">PO Compartida</span>` : ''}
                       ${hasPvMatch ? `<span class="badge badge-pv">Match PV</span>` : ''}
+                      ${cargoTypeBadge(t.ob)}
                     </div>
                     <div class="sug-pct">${fmtPct(t.pct)}</div>
                   </div>
@@ -3023,6 +3104,74 @@
             <div class="panel-sub" style="margin-bottom:8px;">Referencia: aún no cumplen el 100%, mismos criterios de destino y agencia.</div>
             ${suggestTableHtml(near, false)}
           </div>`;
+      }
+
+      // =========================================================================
+      // 7c. CUADRO DE PALETIZADO (PRUEBA)
+      // =========================================================================
+      function renderPalletPanel(data) {
+        const host = document.getElementById('pallets-content');
+        const totals = state.palletTotals || {};
+        if (Object.keys(totals).length === 0) {
+          host.innerHTML = `<div class="empty-box" style="padding:18px;"><div class="empty-desc">Este corte no trae detalle de pallets. Vuelve a cargar el <strong>Stock Online</strong> en esta versión de prueba para ver los pallets y sus cajas.</div></div>`;
+          return;
+        }
+        const order = [...data.top4.map(t => t.id)];
+        data.activeTrucksForSug.forEach(t => { if (!order.includes(t.id)) order.push(t.id); });
+        const byId = {};
+        data.trucksSummary.forEach(t => { byId[t.id] = t; });
+
+        host.innerHTML = order.map(id => {
+          const t = byId[id];
+          const real = t.pallets.filter(p => p.id !== 'SIN PALLET');
+          const loose = t.pallets.filter(p => p.id === 'SIN PALLET').reduce((a, p) => a + p.cj, 0);
+          const full = real.filter(p => p.cj >= p.total).length;
+          const partial = real.length - full;
+
+          // Distribución: caja master + cajas totales por pallet
+          const dist = {};
+          real.forEach(p => {
+            const k = `${p.kj.join('/') || '?'}|${p.total}`;
+            if (!dist[k]) dist[k] = { kj: p.kj.join('/') || '?', total: p.total, n: 0 };
+            dist[k].n++;
+          });
+          const chips = Object.values(dist)
+            .sort((a, b) => b.n - a.n)
+            .map(d => `<span class="badge badge-pal" style="text-transform:none;">${d.n} pallet${d.n > 1 ? 's' : ''} × ${fmtInt(d.total)} cj · caja ${escapeHtml(d.kj)} lb</span>`)
+            .join(' ');
+
+          const rows = real
+            .sort((a, b) => b.total - a.total || a.id.localeCompare(b.id))
+            .map(p => `
+              <tr>
+                <td class="mono">${escapeHtml(p.id)}</td>
+                <td class="num"><strong>${fmtInt(p.total)}</strong></td>
+                <td class="num ${p.cj < p.total ? 'c-amber' : 'c-emerald'}">${fmtInt(p.cj)}</td>
+                <td>${p.cj < p.total ? '<span class="badge badge-shared">Parcial</span>' : '<span class="badge badge-rank-1">Completo</span>'}</td>
+                <td>${escapeHtml(p.kj.join('/') || '—')}</td>
+                <td>${escapeHtml(p.bod.join(', ') || '—')}</td>
+              </tr>`).join('');
+
+          return `
+            <div class="acc-card" style="padding:12px 14px;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                  <strong style="color:#fff;font-size:14px;">${escapeHtml(t.id)}</strong>
+                  ${cargoTypeBadge(t.ob)}
+                  <span class="pill">${real.length} pallet${real.length === 1 ? '' : 's'} · ${fmtInt(real.reduce((a, p) => a + p.cj, 0))} cj${loose > 0 ? ` + ${fmtInt(loose)} cj sin pallet` : ''}</span>
+                  ${partial > 0 ? `<span class="badge badge-shared">${partial} parcial${partial > 1 ? 'es' : ''}</span>` : ''}
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">${chips || '<span style="font-size:12px;color:var(--text-muted);">Sin pallets asignados (stock no encontrado para este camión).</span>'}</div>
+              ${rows ? `<details style="margin-top:8px;">
+                <summary style="cursor:pointer;font-size:12px;color:var(--sky);">Ver detalle de pallets</summary>
+                <div class="table-wrap" style="margin-top:6px;"><table>
+                  <thead><tr><th>Pallet</th><th class="num">Cajas del pallet</th><th class="num">Cajas en este camión</th><th>Estado</th><th>Caja (lb)</th><th>Bodega</th></tr></thead>
+                  <tbody>${rows}</tbody>
+                </table></div>
+              </details>` : ''}
+            </div>`;
+        }).join('');
       }
 
       function renderTabsAndViews(data) {
@@ -3672,6 +3821,7 @@
               const deltaStr = prevAmsaBoxes > 0 ? ` (${delta >= 0 ? '+' : ''}${fmtInt(delta)} cj AMSA)` : '';
 
               state.stock = parsed.stockAgg;
+              state.palletTotals = parsed.palletTotals || {};
               state.meta.stockFile = parsed.fileName;
               state.meta.stockTime = nowTimeStr();
               state.meta.amsaBoxes = parsed.amsaBoxes;
