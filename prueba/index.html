@@ -1256,7 +1256,7 @@
         <div class="panel-header">
           <div>
             <h2 class="panel-title">📦 Paletizado de la carga <span class="badge badge-shared">PRUEBA</span></h2>
-            <p class="panel-sub">Pallets asignados a cada camión y cuántas cajas trae cada uno (según Stock Online AMSA). Sirve para distinguir pallet USA de otro tipo por cajas por pallet.</p>
+            <p class="panel-sub">Pallets asignados a cada camión y cuántas cajas trae cada uno (según Stock Online AMSA). Pallet USA: caja 35 lb con 35 cajas · caja 10 lb con 88 cajas. Otros tamaños de caja aún sin regla.</p>
           </div>
         </div>
         <div id="pallets-content" style="display:flex;flex-direction:column;gap:12px;"></div>
@@ -3109,6 +3109,23 @@
       // =========================================================================
       // 7c. CUADRO DE PALETIZADO (PRUEBA)
       // =========================================================================
+      // Regla de pallet USA: cajas por pallet según el tamaño de caja master (lb)
+      const PALLET_USA_RULES = { '35': 35, '10': 88 };
+
+      function palletKind(p) {
+        if (p.kj.length !== 1) return { code: 'mixto', label: 'Mixto' };
+        const rule = PALLET_USA_RULES[p.kj[0]];
+        if (rule === undefined) return { code: 'sinregla', label: 'Sin regla' };
+        return p.total === rule ? { code: 'usa', label: 'Pallet USA' } : { code: 'otro', label: 'Otro pallet' };
+      }
+
+      function palletKindBadge(k, extra) {
+        const x = extra || '';
+        if (k.code === 'usa') return `<span class="badge badge-rank-1" style="text-transform:none;">🇺🇸 ${k.label}${x}</span>`;
+        if (k.code === 'otro') return `<span class="badge badge-shared" style="text-transform:none;">${k.label}${x}</span>`;
+        return `<span class="badge badge-libre" style="text-transform:none;">${k.label}${x}</span>`;
+      }
+
       function renderPalletPanel(data) {
         const host = document.getElementById('pallets-content');
         const totals = state.palletTotals || {};
@@ -3135,9 +3152,25 @@
             if (!dist[k]) dist[k] = { kj: p.kj.join('/') || '?', total: p.total, n: 0 };
             dist[k].n++;
           });
+          const kindCount = { usa: 0, otro: 0, other: 0 };
+          real.forEach(p => {
+            const k = palletKind(p).code;
+            if (k === 'usa') kindCount.usa++;
+            else if (k === 'otro') kindCount.otro++;
+            else kindCount.other++;
+          });
+          let verdict = '';
+          if (real.length > 0) {
+            if (kindCount.usa === real.length) verdict = `<span class="badge badge-rank-1" style="text-transform:none;">🇺🇸 Carga en pallet USA</span>`;
+            else if (kindCount.usa === 0 && kindCount.otro > 0 && kindCount.other === 0) verdict = `<span class="badge badge-shared" style="text-transform:none;">Pallet distinto a USA</span>`;
+            else verdict = `<span class="badge badge-shared" style="text-transform:none;">Mixta: ${kindCount.usa} USA · ${kindCount.otro} otro${kindCount.other ? ` · ${kindCount.other} s/regla` : ''}</span>`;
+          }
           const chips = Object.values(dist)
             .sort((a, b) => b.n - a.n)
-            .map(d => `<span class="badge badge-pal" style="text-transform:none;">${d.n} pallet${d.n > 1 ? 's' : ''} × ${fmtInt(d.total)} cj · caja ${escapeHtml(d.kj)} lb</span>`)
+            .map(d => {
+              const k = palletKind({ kj: d.kj.split('/'), total: d.total });
+              return `<span class="badge badge-pal" style="text-transform:none;">${d.n} pallet${d.n > 1 ? 's' : ''} × ${fmtInt(d.total)} cj · caja ${escapeHtml(d.kj)} lb</span>${palletKindBadge(k)}`;
+            })
             .join(' ');
 
           const rows = real
@@ -3149,6 +3182,7 @@
                 <td class="num ${p.cj < p.total ? 'c-amber' : 'c-emerald'}">${fmtInt(p.cj)}</td>
                 <td>${p.cj < p.total ? '<span class="badge badge-shared">Parcial</span>' : '<span class="badge badge-rank-1">Completo</span>'}</td>
                 <td>${escapeHtml(p.kj.join('/') || '—')}</td>
+                <td>${palletKindBadge(palletKind(p))}</td>
                 <td>${escapeHtml(p.bod.join(', ') || '—')}</td>
               </tr>`).join('');
 
@@ -3159,6 +3193,7 @@
                   <strong style="color:#fff;font-size:14px;">${escapeHtml(t.id)}</strong>
                   ${cargoTypeBadge(t.ob)}
                   <span class="pill">${real.length} pallet${real.length === 1 ? '' : 's'} · ${fmtInt(real.reduce((a, p) => a + p.cj, 0))} cj${loose > 0 ? ` + ${fmtInt(loose)} cj sin pallet` : ''}</span>
+                  ${verdict}
                   ${partial > 0 ? `<span class="badge badge-shared">${partial} parcial${partial > 1 ? 'es' : ''}</span>` : ''}
                 </div>
               </div>
@@ -3166,7 +3201,7 @@
               ${rows ? `<details style="margin-top:8px;">
                 <summary style="cursor:pointer;font-size:12px;color:var(--sky);">Ver detalle de pallets</summary>
                 <div class="table-wrap" style="margin-top:6px;"><table>
-                  <thead><tr><th>Pallet</th><th class="num">Cajas del pallet</th><th class="num">Cajas en este camión</th><th>Estado</th><th>Caja (lb)</th><th>Bodega</th></tr></thead>
+                  <thead><tr><th>Pallet</th><th class="num">Cajas del pallet</th><th class="num">Cajas en este camión</th><th>Estado</th><th>Caja (lb)</th><th>Tipo de pallet</th><th>Bodega</th></tr></thead>
                   <tbody>${rows}</tbody>
                 </table></div>
               </details>` : ''}
