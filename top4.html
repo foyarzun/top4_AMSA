@@ -552,6 +552,18 @@
       border: 1px solid rgba(217, 70, 239, 0.4);
     }
 
+    .badge-pal {
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+    }
+
+    .badge-libre {
+      background: rgba(148, 163, 184, 0.16);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
     .badge-dispatched {
       background: rgba(20, 184, 166, 0.18);
       color: #5eead4;
@@ -2765,6 +2777,17 @@
         `;
       }
 
+      // Tipo de carga según la columna Observaciones del camión
+      function cargoTypeBadge(ob) {
+        const s = String(ob || '').toUpperCase();
+        const pal = s.includes('PALETIZ');
+        const libre = s.includes('LIBRE');
+        if (pal && libre) return `<span class="badge badge-pal" title="${escapeHtml(ob)}">📦 Paletizada + libre</span>`;
+        if (pal) return `<span class="badge badge-pal" title="${escapeHtml(ob)}">📦 Paletizada</span>`;
+        if (libre) return `<span class="badge badge-libre" title="${escapeHtml(ob)}">Carga libre</span>`;
+        return `<span class="badge badge-libre" title="Sin dato en Observaciones">Carga s/d</span>`;
+      }
+
       function renderTop4(data) {
         const container = document.getElementById('top4-grid');
         if (!data.top4 || data.top4.length === 0) {
@@ -2800,6 +2823,7 @@
                       <span class="badge ${rankBadgeCls}">PRIORIDAD #${rank}</span>
                       ${t.sharedPos.length > 0 ? `<span class="badge badge-shared">PO Compartida</span>` : ''}
                       ${hasPvMatch ? `<span class="badge badge-pv">Match PV</span>` : ''}
+                      ${cargoTypeBadge(t.ob)}
                     </div>
                     <div class="sug-pct">${fmtPct(t.pct)}</div>
                   </div>
